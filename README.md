@@ -180,3 +180,69 @@ Original requirements discussed: B2B/B2C ecommerce, customer-specific pricing, r
 Alternative correspondence prepared: acknowledge positive feedback; explain flexible fully managed solution, monthly subscription or one-off purchase; emphasise 15+ years of experience, partnership, transition and ongoing improvement; request revised criteria and expectations to return with a suitable solution, pricing structure and clear commitment to ongoing support. Sending and customer acceptance are not verified.
 
 Supplier screening: Kruise (https://www.bkruise.ai/) advertises operational automation, warehouse and ERP connectivity but customer storefronts, restricted catalogues and Profit4 are not established. 100xforce (https://100xforce.com/) was discussed as an automation candidate; ecommerce fit not verified. Neither is approved for this customer. Prioritise established workwear/PPE or wholesale ecommerce platforms and verified Profit4 connectivity. No supplier or price committed.
+
+## Commercial intelligence — past, present and future (6 December 2026)
+
+Extend the existing Opportunity Engine; do not replace its prospect pipeline, duplicate memory, exclusions, qualification gates, post structure or approval controls. Commercial intelligence precedes prospect discovery and informs positioning, content, offers and follow-up. It is not a separate production application.
+
+**PAST → PRESENT → FUTURE → COMMERCIAL ACTION → MEASURED OUTCOME → LEARNING**
+
+### 1. Past — commercial memory
+
+Review existing opportunity history, proposals, customer requirements and objections, won/lost outcomes, service capabilities, pricing models, supplier evaluations, content analytics and prior research before starting new research. Reuse evidence rather than repeating work. Link back to existing records, retain original dates and distinguish verified decisions from assumptions. Missing historical information remains unknown; do not claim the entire conversation history has been imported.
+
+### 2. Present — capture evidence of current demand and spending
+
+Research current buyer requirements, paid projects, tenders, awarded contracts, existing subscriptions, independent customer reviews, migration requests, business discussions and published market research. Use permitted public sources such as LinkedIn, Reddit, freelance marketplaces, procurement notices, vendor documentation, review sites and industry reports. Follow source terms and applicable privacy rules; no automated scraping or outreach is authorised by this specification.
+
+Cover actual operational challenges across ecommerce, retail, wholesale and business management, including:
+- AI agents, customer-service chatbots, AI integration into existing services, workflow automation, document/data processing and reporting.
+- CRM, ERP, inventory, order management, marketplaces, fulfilment, accounting, APIs and system integrations.
+- Ready-made/white-label systems, licences, outright purchases, hosted subscriptions, managed monthly services, bespoke implementation and migrations.
+
+For each category establish what is requested, what is being bought or funded, typical observed budgets or prices, who buys it, why now, what alternatives they consider, and the outcome where independently observable. Separate a vendor's asking price from a buyer's budget, a contract award and money actually paid. Capture currency, billing period, included scope and tax basis when known. Never convert missing evidence into an invented market size or sales count. Directional evidence of spend is useful even when exact sales volume is unavailable.
+
+Separate market-wide research (UK and relevant international comparators) from direct customer prospecting (prioritise small retail, wholesale and ecommerce businesses in Leicester and the Midlands; preserve existing qualification and exclusion rules). Global partnership recruitment remains separate from local customer prospecting.
+
+### 3. Competitor and migration intelligence
+
+Track relevant platforms by category, for example Linnworks, Veeqo, Shopify, Odoo, Zoho, HubSpot, n8n, Zapier and Make. Look for actual switching behaviour and reasons: pricing, missing marketplaces or carriers, absent features, integration gaps, user limits, poor support, manual tasks, reliability, ease of use and ownership/hosting preferences. Verify current platform features against official documentation and date the finding. Record source platform, destination if known, reason, switching stage and spending evidence. Do not assume every complaint results in a migration or a prospect.
+
+Compare customer preference for ownership, licensing, white-label rental/subscription, managed monthly service and implementation/integration fees. Compare like-for-like scope, business size and geography; do not infer market share from unrepresentative samples.
+
+### 4. Evidence record and qualification
+
+For each signal record: stable signal ID; source URL and type; original event/publication date and date observed; sector, geography and business size if known; challenge; current platform and desired outcome; service category; buying stage; spending amount/range, currency and period if known; spending evidence type; commercial model; migration reason if applicable; independent corroboration; confidence; limitations; related historical record IDs; next action; review date and outcome. Keep private customer/contact details out of this public repository; use approved private storage for sensitive records.
+
+Classify commercial evidence, without equating one stage to the next:
+- Discussion or general interest — weak demand signal.
+- Recommendation request or recurring challenge — potential demand.
+- Active quotation request or stated implementation intent — buying intent.
+- Funded brief or stated budget — spending intention.
+- Verified existing paid subscription or contract award — established spending or award (distinguish these).
+- Confirmed payment — realised spend.
+
+Deduplicate by source, event, company and underlying claim where applicable. Syndicated reports and repeated copies are not independent corroboration. Store unknown fields as unknown; use confidence (high/medium/low) with justification. Market signals may inform content without identifying a contact-ready prospect. Only the existing four hard gates and duplicate/exclusion checks can qualify a prospect for CONTACT_READY. Human approval before outreach remains mandatory.
+
+### 5. Future — evidence-based forecasts
+
+Compare recent 7-, 30- and 90-day evidence windows against prior comparable periods when sufficient coverage exists. Track changes in frequency, budget, funded demand, commercial model preference and recurring migration causes; report sample counts, coverage and source limitations. Identify rising, stable, falling or insufficient-evidence categories. Forecast the next 30–90 days with a dated hypothesis, supporting and contradicting evidence, confidence, expected commercial implication and review date. Compare predictions against later observations and revise. Never present a forecast as a guaranteed sale.
+
+### 6. Commercial action and content — Real Challenges, Real Solutions
+
+Convert validated signals into decisions rather than a generic research digest:
+- Identify the challenge, affected businesses, evidence of spending and reason to act.
+- Map the requirement to existing BT38 capability or a verified supplier; record delivery gaps and feasibility before committing. Prefer adapting existing systems over speculative builds.
+- Propose the appropriate commercial route: business systems audit, integration, ready-made platform, migration, bespoke solution or ongoing management. Compare models before recommending a price; do not alter existing published pricing or agreements through this workflow.
+- Prepare educational content demonstrating a real operational challenge and practical solution. Use the existing six-step LinkedIn structure for LinkedIn; adapt demonstrations, short videos and live streams to the channel. Use a relevant next step, such as a conversation or paid audit where justified; avoid sales-only content and unverified claims. Anonymise customer examples unless authorised.
+- Identify suitable local prospects, run existing gates, record a clear next step, and seek approval before contacting or publishing. No automatic messaging, publication or purchasing.
+
+### 7. Outputs and performance
+
+Each intelligence review should provide: what changed since the last review; evidence links and dates; demand ranked by evidence strength and observed spend; common challenges and switching reasons; buying-model preferences; forecasts and confidence; actionable BT38 offers/content; qualified prospect candidates with gate status; and outstanding questions. Include a 'no sufficient evidence' result where necessary rather than padding the report.
+
+Track research quality (unique verified signals, corroboration, forecast accuracy), content outcomes (qualified conversations rather than impressions alone), sales outcomes (qualified opportunities, audits sold, proposals, wins/losses, collected revenue and recurring revenue) and reasons for conversion or rejection. Separate proposed, invoiced and collected amounts. Feed outcomes back into commercial memory.
+
+### 8. Implementation and reporting gate
+
+This section defines the approved workflow direction and evidence contract; it does not claim that live research connectors, automated ingestion, forecast processing or daily reporting are implemented. First audit the existing engine code, configuration, storage, source access and tests; align any implementation with this specification and validate representative evidence, duplicates, uncertainty, qualification and safe output. Verify that existing workflows remain intact. Run a manual end-to-end intelligence review before enabling a daily reporting schedule. Daily report automation requires a separate explicit approval after this workflow is validated. No new scheduling, deployment or production application changes are authorised by this update.
