@@ -1,6 +1,6 @@
 {
   "engine": "BT38 Opportunity Engine",
-  "version": 23,
+  "version": 24,
   "contact_ready_requires_all_gates": true,
   "auto_contact": false,
   "gates": [
@@ -472,7 +472,7 @@
     "target_pattern": "A real buyer describing current ecommerce systems, stock, fulfilment, reconciliation or workflow friction and seeking an external consultant/freelancer/project resource.",
     "rules": [
       "Use these phrases as discovery signals, not proof of qualification.",
-      "Still require evidence dated within the 30-day freshness window.",
+      "Still require evidence dated within the 7-day freshness window.",
       "Provider-side case studies and consultancy marketing are search-pattern evidence only, not buyer leads.",
       "An old buyer post may teach the scanner useful wording but must not enter the live lead feed.",
       "Commercial intent, capability, ability to pay and a usable decision-maker/contact route must still be investigated."
@@ -1020,5 +1020,22 @@
       "Do not imply software must be bought, installed or replaced; work around existing systems first.",
       "Preserve all existing buyer-intent, geography, recency, contact, approval, pricing and qualification rules."
     ]
+  },
+  "mandatory_company_due_diligence": {
+    "required": true,
+    "applies_to": "All discovery lanes and all job posts, pain points, recommendation requests, consultancy and contract triggers; existing prospects with new evidence must be reviewed without duplicate outreach.",
+    "evidence_rule": "Record source URLs, publication dates where available, checked date, verified facts, inference and unknowns separately. Each section must be attempted; inaccessible sources must be explicitly marked, never invented. No automatic contact.",
+    "sections": {
+      "trigger": "Original exact post, author, date, live status, first known posting and repost history; distinguish vacancy from external buying intent.",
+      "identity": "Legal entity, trading names, parent/subsidiaries, registration number, jurisdiction, status, incorporation date, industry, operating locations; match official register to websites and seller accounts.",
+      "leadership": "Official register active director count and names, resigned directors separately, persons with significant control and ownership where published; verify relevant managing director, founder, hiring owner and LinkedIn profiles; company LinkedIn page and public business contact routes. Do not collect private personal details.",
+      "websites": "All discoverable official domains, brands, ecommerce sites, B2B/B2C portals, platform evidence and operational overlap; distinguish observed technology from advertised requirements.",
+      "marketplaces": "Search Amazon Seller, Amazon Vendor, eBay, OnBuy, ManoMano, B&Q, TikTok Shop, Etsy and other relevant channels globally using legal/trading aliases; record store URLs, identity match, activity, reviews and cumulative sales where available; separate active, historical, mentioned and unverified; count distinct platforms separately from selling arrangements and own sites.",
+      "overseas_hiring": "Search company aliases, domains and related entities on global and country-specific job boards, LinkedIn, careers pages and local-language queries; include India and other offshore locations, remote roles, salary/currency, dates, status, overlapping duties, employer identity and comparison with domestic roles. No results means not found, not proof of absence.",
+      "financials": "Latest official accounts and prior comparative period: cash, inventory, debtors, creditors, working capital, net assets, retained earnings, employees, turnover/profit only if disclosed, charges and insolvency where relevant. Record period and filing date; do not infer profit from retained earnings or budget from cash. Compare advertised rate and estimated delivery cost, flag unknown current budget and payment risk.",
+      "delivery": "Extract full scope, required platforms, CV, portfolio examples, availability and application requirements; separate advisory, management and execution; assess hours, dependencies, existing team, parallel specialist delivery, indicative cost and timescale with assumptions; distinguish verified BT38 experience from unverified claims.",
+      "commercial_fit": "Assess actual buying intent, ability to pay evidence, decision authority, direct access, budget mismatch, existing systems simplification, priority paid entry point and questions to resolve. Do not assume incumbent incompetence or offshore hiring motive.",
+      "presentation": "Show evidence links, counts, contradictions, unknowns, recommendation, direct contact and appropriate next step. Preserve seven-day primary trigger rule; older accounts, reposts and overseas adverts may be contextual evidence only."
+    }
   }
 }
