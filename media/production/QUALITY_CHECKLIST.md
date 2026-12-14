@@ -19,6 +19,14 @@
 - Check one thing is perceptibly changing every 1–2 seconds: a movement, action, revelation or cut, not decorative noise. Monitor exposure, depth, readable counters, physical scale, low distraction, stock-hold polarity and destination updates.
 - Review audio, titles and outcomes at least once without the storyboard. If it is unclear where an item went or why it moved, fix the shot. Cover text must fit both crops. Keep an editorial approval sign-off separate from technical QA.
 
+## Required Reel and Short checks
+
+- Review the seven beats in order: **Hook → Order / Event → BT38 system sync → Delivery / Action → Transformation → Payoff → Engagement request**. The customer and consequence, not the software, carry the story. Use a clear illustrative label for staged orders, customers or interfaces.
+- Look for one small, legible system moment that proves the intended action in the story. Match source and destination identifiers where relevant. Do not use an animated confirmation as evidence of a real integration, live order or measured outcome.
+- Play the value beat with sound: an audible value cue, a floating money or value graphic, and a short on-screen status all align with the benefit shown. Verify any amount or quantified claim; omit unsupported numbers.
+- Check the camera follows the blocking, lighting is bright, clean and consistent, and hands and props really move when the action requires it. Reject a sliding or rotating prop over a frozen person when hand interaction is essential.
+- The engagement request lands after the payoff, over a continuing shot or action rather than a branded closing card. Confirm legibility inside the safe zone and clear audio.
+
 ## Publisher settings
 
 - [YouTube Shorts](https://support.google.com/youtube/answer/15424877): vertical master. These three cuts are under a minute, but use cleared sound regardless.
