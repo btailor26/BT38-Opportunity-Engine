@@ -1,0 +1,25 @@
+# Two-way on-demand discovery, 14 December 2026
+
+Candidate window: 2026-12-13 15:02:40.021 UTC to 2026-12-14 15:02:40.021 UTC. Exact source timestamp and an age-matched same-account baseline are required to classify any breakout. No automation, subscriptions, vidIQ, infrastructure or production change.
+
+## Execution and method
+
+Native Google Videos was used as a primary discovery surface: a narrow seller decisions/costs search surfaced original Reels, and a cross-industry visual experiments/comparisons search exposed education and practical demonstrations. Supplementary public web index: 64 query inputs, 443 distinct URLs after ordinary canonicalization, 118 URLs with individual post/video shapes, 115 not seen in the previous 220-URL snapshot. These are returned candidate links, not confirmed relevant posts or unique canonical creator stories; counts exclude separate browser source reads. Native Reddit daily ranking was denied by network security; indexed Reddit posts could be read separately. Ignore future-dated third-party lists and follower-ratio scores. Keep pre-existing CI-expression execution counts unchanged; this run used consolidated natural language, not runs of literal library IDs.
+
+BT38-first: quote/order ownership, vendor quality, cross-channel customer handoffs, product launches, returns grading and financial visibility. Audience-first: compare historical high-reach transformations and money reveals in repair, vending and consumer investigative reporting; only shortlist concepts with a concrete BT38 workflow. Semantic editorial criteria: consequence, irreversible decision, before/after proof, distinctive workflow, screenable action. Do not require identical subject and context strings. Do not recycle wrong boxes/barcodes, order oversell, growth in volume, stock bulk buying or payout gaps.
+
+## Source checks and shortlist
+
+1. [Gretta van Riel presale Reel](https://www.instagram.com/reel/Dg7HWwrKD3N/) 14 December 10:16:58 UTC; 160 likes visible, views and age-matched cohort unavailable. In-window, not a breakout. “Would anyone pay before you make 500?” Adapt preorders as a limited signal, with clear delivery dates, stock/order separation and refunds if the producer cannot deliver. Do not repeat the creator’s no-budget claim.
+2. [ChrisFix's Weekend Flip](https://www.youtube.com/watch?v=ax_OXBCRu_o) 2.9M cumulative views, original UI age one year. Historical attention evidence only. “The repair nearly cost more than the sale.” Compare inspect/repair/resell vs stop at a cost limit; connect labour, parts and approval.
+3. [CNBC reports where returns end up](https://www.youtube.com/watch?v=66qOop6J8Q8) 2.8M cumulative views, original UI age four years. Historical attention evidence. “The customer returned it. Would you sell it again?” Follow inspection into different resale or repair routes. Distinct from returns cost and safety recall stories.
+4. [Original Shopify seller question](https://www.reddit.com/r/shopify/comments/1ykim64/do_you_include_marketplace_orders_in_your_shopify/) publication appeared recent in indexed page, exact original time and metrics unavailable; two visible replies debated whether the sale was from the same shop and whether to send the email anyway. “You already bought it. Why are we emailing you?” Make the trust issue visible; only suppress on permitted, reliable order linkage, no cross-market scraping.
+5. [Financial Wolf's vending results](https://www.youtube.com/watch?v=1FV6jHs9xAY) 63K cumulative views, original UI age seven months. No cohort; historical format only. “The machine sold more. It still wasn't worth the drive.” Contrast route costs and service time against gross sales before committing a restock visit.
+
+Other Google Videos verification: Shravanee and Pranjal already existed in prior logs, not counted again. A packaging vendor Reel (Dec 13 13:39:20 UTC) and science parody (Dec 13 14:56:33 UTC) were outside the exact window. Founder costs Reel Dec 13 08:57:09 UTC also outside. No verified rolling-24-hour breakout.
+
+## Existing creator method
+
+[Google for Creators demonstrated Google Trends](https://www.youtube.com/watch?v=qbkAksgYM_A), original YouTube page displayed 2.7K lifetime views / four years old. [Google's related queries docs](https://support.google.com/trends/answer/4355000) document topics grouping variants and translations vs exact queries. [YouTube Studio Trends](https://support.google.com/youtube/answer/11962757) exposes search interest and content gaps where supported, not first-day competitor performance. In practice: Google Trends Topic + YouTube Search for language expansion; Google Videos for original links; native engagement snapshots plus the account's comparable posts to decide what's a breakout. [Aprilynne Alter’s first-person interview](https://creatorscience.com/podcast/aprilynne-alter/) separately documents using owned retention/comments to find the next episode and mapping narration to visual actions. No paywalled or unverified discovery service adopted.
+
+Research shortlist only. Previous candidates and published content preserved.
