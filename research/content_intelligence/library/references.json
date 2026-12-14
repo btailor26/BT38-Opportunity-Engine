@@ -1,0 +1,718 @@
+{
+  "updated_utc": "2026-12-14",
+  "native_references": 20,
+  "previous_references": 18,
+  "new_references": 2,
+  "score_order": [
+    "general appeal",
+    "hook",
+    "visual storytelling",
+    "participation and curiosity",
+    "BT38 fit",
+    "feasibility",
+    "series potential"
+  ],
+  "ranked_ids": [
+    "QphZtCNWxRI",
+    "7Yaw-BdMPZw",
+    "_RDpgLDI70c",
+    "hXOcVdngiDQ",
+    "-LFI0syPEak",
+    "9AXOjHwur_w",
+    "Iz0EbvPojJg",
+    "WAE4LORbmUE"
+  ],
+  "additional_previous_visual_evidence": "\n\nObserved YouTube visible starting image: bracelet already trapped, yellow cushion and blue tool surrounding the ankle; Tiny Kitchen Drama uses contrasting angry ramen, smiling rice cakes, hot pot and bright cooking depth in a single image; Prototype Leaked shows machine, family and kernel on forehead; native AI label and sampled negative AI comment, so reproduce the visible consequence, not synthetic realism passing as a genuine test. For claynio the music ID was visible but playback buffered; volleyball track was labelled but playback buffered. Did not claim full cuts, narration or payoff as watched on these Shorts. Fared Reel advanced on Instagram; first-day/last-day title and caption observed. Patterns recurring across distinct accounts screened: object in trouble with a legible physical stake (Crafter Duck plus cake mishap); everyday object with a second use or second meaning (bracelet; tiny kitchen); a promise of reversal (Solo Volleyball; Fared first-day/last-day) and visible setup/consequence (Prototype Leaked; Fared). These are observations about packaging and available context, not retention or causation findings.\n\n",
+  "records": [
+    {
+      "id": "9AXOjHwur_w",
+      "creator": "Zack D. Films",
+      "original_url": "https://www.youtube.com/shorts/9AXOjHwur_w",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-12",
+      "native_views": 28133924,
+      "native_comments": 4648,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Price comparison",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "Same meal, two prices: which makes money?",
+      "category": "Finance and reporting",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-on-demand.md",
+      "source_entry": "1. Zack D. Films, Chipotle Bowl Ordering Hack, 12 Dec: 28,133,924 views, 4,648 comments. https://www.youtube.com/shorts/9AXOjHwur_w — same meal gives two different totals depending on how an add-on is sold; build the meal side by side and reveal actual margin, not a workaround. Library: bundles and kits, cost of goods sold, product-level profitability.",
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        5
+      ],
+      "score": 33,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "HkUpnF2LESw",
+      "creator": "Bilal Mos",
+      "original_url": "https://www.youtube.com/shorts/HkUpnF2LESw",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-14",
+      "native_views": 3661933,
+      "native_comments": 56,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 704657,
+          "basis": "count at ~3h",
+          "source_url": "https://viralshooter.com/v/HkUpnF2LESw"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Physical reveal",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": "Sampled viewers praised the trick or questioned whether the package still needed opening.",
+      "bt38_adaptation": "What separates two photo-identical products?",
+      "category": "Shared stock and orders",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-on-demand.md",
+      "source_entry": "2. Bilal Mos, Trik jenius saat menjual cat kuku, 14 Dec: 3,661,933 views, 56 comments. https://www.youtube.com/shorts/HkUpnF2LESw . Earlier https://viralshooter.com/v/HkUpnF2LESw snapshot 704,657 about three hours from publication, approx 05:32–08:35 UTC. Comments included disagreement over whether the package still had to be opened and appreciation for the trick. BT38: can a customer see the difference between two photo-identical products without opening a box? Show a critical spec and propagate it across product listings. Library: product variants, product data feeds.",
+      "editorial_scores": [
+        4,
+        5,
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "score": 32,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "HmUdZZayka0",
+      "creator": "Nat Hearn",
+      "original_url": "https://www.youtube.com/shorts/HmUdZZayka0",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-12",
+      "native_views": 7973626,
+      "native_comments": 545,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 6152972,
+          "basis": "24h gain ending 09:15 UTC",
+          "source_url": "https://chartslist.com/youtube/video/HmUdZZayka0/man-vs-robot/"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Human versus machine",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": "Sampled viewers noticed the human’s side-eye and the robot getting up.",
+      "bt38_adaptation": "Can the machine win when one order needs a human decision?",
+      "category": "Integrations and workflow automation",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-on-demand.md",
+      "source_entry": "3. Nat Hearn, Man vs robot, 12 Dec: 7,973,626 views, 545 comments. https://www.youtube.com/shorts/HmUdZZayka0 . https://chartslist.com/youtube/video/HmUdZZayka0/man-vs-robot/ recorded 6,152,972 views in the last 24h at the morning snapshot. Comments highlight the robot getting back up and the human side-eye. BT38: human vs automation processing orders, one exception that automation flags and a person resolves. Library: order automation, exception handling, workflow approvals.",
+      "editorial_scores": [
+        5,
+        5,
+        4,
+        4,
+        5,
+        4,
+        5
+      ],
+      "score": 32,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "MzPH1cDCzIg",
+      "creator": "flute arisa",
+      "original_url": "https://www.youtube.com/shorts/MzPH1cDCzIg",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-08",
+      "native_views": 13717616,
+      "native_comments": 1733,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Controlled comparison",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "Which plan costs less at employee six?",
+      "category": "Finance and reporting",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-on-demand.md",
+      "source_entry": "4. flute arisa, same player on differently priced flutes, 8 Dec: 13,717,616 views, 1,733 comments. https://www.youtube.com/shorts/MzPH1cDCzIg — identical test through price tiers; compare the actual cost of adding users to per-seat vs flat-rate workflow tools, including necessary fees, with illustrative numbers. Library: per-user software pricing, software licensing costs.",
+      "editorial_scores": [
+        3,
+        4,
+        4,
+        5,
+        4,
+        4,
+        5
+      ],
+      "score": 29,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "Rc09f3hcFZ8",
+      "creator": "Empty M",
+      "original_url": "https://www.youtube.com/shorts/Rc09f3hcFZ8",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-08",
+      "native_views": 8046800,
+      "native_comments": 2570,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Underdog reveal",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "The smallest supplier won the reorder without cutting its price",
+      "category": "Customer and trade operations",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-on-demand.md",
+      "source_entry": "5. Empty M, Iztapalapa shopkeeper versus a major brand, 8 Dec: 8,046,800 views, 2,570 comments. https://www.youtube.com/shorts/Rc09f3hcFZ8 — challenger-versus-giant setup, motive promised as reveal; do not claim original event independently verified. BT38: a small supplier wins a repeat trade order by remembering terms and making reordering simple, not by undercutting. Library: B2B ordering, customer-specific pricing, wholesale pricing.",
+      "editorial_scores": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        3,
+        4
+      ],
+      "score": 28,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "eplQXibj-S8",
+      "creator": "Sukhbir Skill",
+      "original_url": "https://www.youtube.com/shorts/eplQXibj-S8",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-08",
+      "native_views": 14614967,
+      "native_comments": 676,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Physical assembly",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "Three accessories. Only one fits.",
+      "category": "Shared stock and orders",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-on-demand.md",
+      "source_entry": "6. Sukhbir Skill, TOYAN miniature engine fitting, 8 Dec: 14,614,967 views, 676 comments. https://www.youtube.com/shorts/eplQXibj-S8 — a tangible build rather than a presentation. BT38: use physical compatible/incompatible accessory combinations to represent catalogue rules so customer sees what can actually work together before selecting. Library: product catalogue management, product variants, bundles and kits.",
+      "editorial_scores": [
+        4,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5
+      ],
+      "score": 33,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "QphZtCNWxRI",
+      "creator": "Mongzzi DIY",
+      "original_url": "https://www.youtube.com/shorts/QphZtCNWxRI",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-10",
+      "native_views": 18279724,
+      "native_comments": 464,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 10431385,
+          "basis": "24h gain ending 09:15 UTC",
+          "source_url": "https://chartslist.com/youtube/video/QphZtCNWxRI/cute-christmas-gift-idea-easy-gift-wrapping-hack-diy/"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Finished object first",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "She ordered 60. Why did 720 arrive?",
+      "category": "Shared stock and orders",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-source-playbook.md",
+      "source_entry": "1. Mongzzi DIY, [gift wrapping](https://www.youtube.com/shorts/QphZtCNWxRI), 10 Dec, 18,279,724 native views, ~121K likes, 464 comments, 18s. [ChartsList 09:15 UTC snapshot](https://chartslist.com/youtube/video/QphZtCNWxRI/cute-christmas-gift-idea-easy-gift-wrapping-hack-diy/) reported 10,431,385 views in the preceding 24h. Visible opening/cover frame showed the finished red-ribbon candy-shaped wrapping up close and a readable headline; listed Mariah Carey soundtrack, not verified listening. Shorts/standard player did not produce timed playback. Pattern: payoff shown first, inferred process proposition. BT38 idea: One purchase order said 60. Why did 720 arrive? Start with a room of stock; reverse to one unit-of-measure field and show one case of 12. Match purchase orders, supplier management, manual data entry. Illustrative.",
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "score": 35,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "pFWvGjPg9Us",
+      "creator": "MrBeast",
+      "original_url": "https://www.youtube.com/shorts/pFWvGjPg9Us",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-12",
+      "native_views": 24024318,
+      "native_comments": 4610,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Precision challenge",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "Same 30 orders. Why did one team walk twice as far?",
+      "category": "Warehouse and dispatch",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-source-playbook.md",
+      "source_entry": "2. MrBeast, [Cut it perfectly in half](https://www.youtube.com/shorts/pFWvGjPg9Us), 12 Dec, 24,024,318 native views, ~349K likes, 4,610 comments, 50s by chart. Challenge premise not a playback-certified sequence. BT38: two teams get 30 picks each; why does one walk twice as far? Start with equal piles and then show real walking paths on a small floor plan; compare a route grouping nearby picks and an arbitrary pick order with the same orders. Match batch picking, warehouse layout/capacity (do not claim results are guaranteed).",
+      "editorial_scores": [
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        5
+      ],
+      "score": 30,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "7Yaw-BdMPZw",
+      "creator": "Jay & Sharon",
+      "original_url": "https://www.youtube.com/shorts/7Yaw-BdMPZw",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-10",
+      "native_views": 16381834,
+      "native_comments": 548,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 1492839,
+          "basis": "24h gain ending 09:15 UTC",
+          "source_url": "https://chartslist.com/youtube/video/7Yaw-BdMPZw/same-but-different-ep-2/"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Lookalike comparison",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "Both say refund. Only one has been sent.",
+      "category": "Customer and trade operations",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-source-playbook.md",
+      "source_entry": "3. Jay & Sharon, [Same but different Ep 2](https://www.youtube.com/shorts/7Yaw-BdMPZw), 10 Dec, 16,381,834 native views, ~303K likes, 548 comments, 21s. [Chart snapshot](https://chartslist.com/youtube/video/7Yaw-BdMPZw/same-but-different-ep-2/) +1,492,839 last 24h at 09:15 UTC. Comparison framing from title. BT38: ‘These two refunds look identical. One hasn’t been sent.’ Mirror-screen a support request and a confirmed refund; reveal different states and who can approve or release it. Match workflow approvals, role-based permissions, refund processing and audit trails.",
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "score": 35,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "Dta49zLPcuw",
+      "creator": "TheDailyCurio",
+      "original_url": "https://www.youtube.com/shorts/Dta49zLPcuw",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-07",
+      "native_views": 8685106,
+      "native_comments": 3330,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 1262991,
+          "basis": "24h gain ending 09:15 UTC",
+          "source_url": "https://chartslist.com/youtube/video/Dta49zLPcuw/this-plate-was-designed-for-lazy-people/"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Layered reveal",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "42 customers cancelled for ‘Other.’ What did they mean?",
+      "category": "Customer and trade operations",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-source-playbook.md",
+      "source_entry": "4. TheDailyCurio, [plate design](https://www.youtube.com/shorts/Dta49zLPcuw), 7 Dec, 8,685,106 native views, ~224K likes, 3,330 comments, 21s; [chart](https://chartslist.com/youtube/video/Dta49zLPcuw/this-plate-was-designed-for-lazy-people/) +1,262,991 last 24h at 09:15 UTC. YouTube related search identified a peelable plate; did not certify reveal timing. BT38: ‘The system said 42 customers cancelled for “Other.”’ Peel back the label and show illustrative real reasons hidden by bad data; change the form so the next customer can identify their reason. Match CRM data quality, order cancellations, sales reporting.",
+      "editorial_scores": [
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "score": 30,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "hXOcVdngiDQ",
+      "creator": "Zack D. Films",
+      "original_url": "https://www.youtube.com/shorts/hXOcVdngiDQ",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-09",
+      "native_views": 8819062,
+      "native_comments": 1388,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 731266,
+          "basis": "24h gain ending 09:15 UTC",
+          "source_url": "https://chartslist.com/youtube/video/hXOcVdngiDQ/how-this-machine-made-tiny-portraits/"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Mechanism explanation",
+      "production_evidence": "See linked source entry for whether frame or metadata was accessible. Do not infer timed playback.",
+      "audience_reaction": null,
+      "bt38_adaptation": "One click moved 40 prices. Why did one stay put?",
+      "category": "Finance and reporting",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-source-playbook.md",
+      "source_entry": "5. Zack D. Films, [tiny portrait machine](https://www.youtube.com/shorts/hXOcVdngiDQ), 9 Dec, 8,819,062 native views, ~214K likes, 1,388 comments; [chart](https://chartslist.com/youtube/video/hXOcVdngiDQ/how-this-machine-made-tiny-portraits/) +731,266 last 24h at 09:15 UTC. YouTube associated the public search with how a pantograph works; no cut/audio claims. BT38: ‘One click changed 40 prices. Why did this one stay put?’ Visually connect price cards to a base rate, trace their movements, then show a protected negotiated trade price as the exception. Match wholesale pricing, customer-specific pricing, product data feeds.",
+      "editorial_scores": [
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "score": 34,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "Iz0EbvPojJg",
+      "creator": "Crafter Duck GARAGE",
+      "original_url": "https://www.youtube.com/shorts/Iz0EbvPojJg",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-11",
+      "native_views": 91917450,
+      "native_comments": 4173,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 21000000,
+          "basis": "approximate 24h gain",
+          "source_url": "https://viralshooter.com/v/Iz0EbvPojJg"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Physical repair",
+      "production_evidence": "See linked source entry and checkpoint Creative evidence section; a title/thumbnail is not a playback review.",
+      "audience_reaction": null,
+      "bt38_adaptation": "The coat she almost sent back",
+      "category": "Customer and trade operations",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-breakouts-and-verification.md",
+      "source_entry": "| [Crafter Duck GARAGE](https://www.youtube.com/shorts/Iz0EbvPojJg), Dec 11 | 91,917,450; 4,173 comments | [Viralshooter](https://viralshooter.com/v/Iz0EbvPojJg) reported ~21M additional in 24h at its snapshot | **The coat she almost sent back.** Start on a zip jammed halfway, reveal the owner needs it tomorrow, then show a repair and the same coat closing smoothly. Customer returns, returns inspection and return costs. |",
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        3,
+        5
+      ],
+      "score": 32,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "JL-XDaOI8ZU",
+      "creator": "claynio",
+      "original_url": "https://www.youtube.com/shorts/JL-XDaOI8ZU",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-14",
+      "native_views": 18180290,
+      "native_comments": 19,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 17335905,
+          "basis": "count at ~14h",
+          "source_url": "https://viralshooter.com/v/JL-XDaOI8ZU"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Miniature assembly",
+      "production_evidence": "See linked source entry and checkpoint Creative evidence section; a title/thumbnail is not a playback review.",
+      "audience_reaction": null,
+      "bt38_adaptation": "The entire shop fits on one table",
+      "category": "Scalable systems",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-breakouts-and-verification.md",
+      "source_entry": "| [claynio](https://www.youtube.com/shorts/JL-XDaOI8ZU), Dec 14 | 18,180,290; 19 comments | [Viralshooter](https://viralshooter.com/v/JL-XDaOI8ZU): 17.34M at ~14h; comparison sample of only 3 uploads, not a credible precise multiplier | **This entire shop fits on one table.** Assemble a pocket-sized weekend stall, ask viewers what they would leave behind, then reveal the thing everyone asks for never made the cut. A better next market is chosen from actual requests. Operational capacity planning and customer feedback. |",
+      "editorial_scores": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        3,
+        5
+      ],
+      "score": 29,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "5PYS9_OZNi8",
+      "creator": "Solo Volleyball Trainer",
+      "original_url": "https://www.youtube.com/shorts/5PYS9_OZNi8",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-13",
+      "native_views": 10498807,
+      "native_comments": 27,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 9463935,
+          "basis": "count at ~18h",
+          "source_url": "https://viralshooter.com/v/5PYS9_OZNi8"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Sport payoff",
+      "production_evidence": "See linked source entry and checkpoint Creative evidence section; a title/thumbnail is not a playback review.",
+      "audience_reaction": null,
+      "bt38_adaptation": "The last-size trainers weren't on the shelf",
+      "category": "Shared stock and orders",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-breakouts-and-verification.md",
+      "source_entry": "| [Solo Volleyball Trainer](https://www.youtube.com/shorts/5PYS9_OZNi8), Dec 13 | 10,498,807; 27 comments | [Viralshooter](https://viralshooter.com/v/5PYS9_OZNi8): 9.46M at ~18h; ~41K usual per provider, not age matched | **The last-size trainers weren’t on the shelf.** Follow a parent and child giving up, then cut to staff holding the matching size at another branch. Let the child’s reaction deliver the ending. Stock visibility and customer communication. |",
+      "editorial_scores": [
+        4,
+        4,
+        5,
+        5,
+        4,
+        3,
+        4
+      ],
+      "score": 29,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "WAE4LORbmUE",
+      "creator": "Tiny Kitchen Drama",
+      "original_url": "https://www.youtube.com/shorts/WAE4LORbmUE",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-10",
+      "native_views": 37957627,
+      "native_comments": 311,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 14000000,
+          "basis": "approximate 24h gain",
+          "source_url": "https://viralshooter.com/v/WAE4LORbmUE"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Physical rivalry",
+      "production_evidence": "See linked source entry and checkpoint Creative evidence section; a title/thumbnail is not a playback review.",
+      "audience_reaction": null,
+      "bt38_adaptation": "Why does the baker start with what sells last?",
+      "category": "Scalable systems",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-breakouts-and-verification.md",
+      "source_entry": "| [Tiny Kitchen Drama](https://www.youtube.com/shorts/WAE4LORbmUE), Dec 10 | 37,957,627; 311 comments | [Viralshooter](https://viralshooter.com/v/WAE4LORbmUE) reported ~14M gained in 24h | **Why does the baker start with what sells last?** Two trays, one oven and a visible timer; time the reveal around what needs cooling first. Operational capacity planning and process standardisation. |",
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        3,
+        5
+      ],
+      "score": 32,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "f-a-w1eHyQE",
+      "creator": "Loveneet Valecha",
+      "original_url": "https://www.youtube.com/shorts/f-a-w1eHyQE",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-14",
+      "native_views": 7142562,
+      "native_comments": 556,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 6330819,
+          "basis": "count at ~4h",
+          "source_url": "https://viralshooter.com/v/f-a-w1eHyQE"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Everyday mishap",
+      "production_evidence": "See linked source entry and checkpoint Creative evidence section; a title/thumbnail is not a playback review.",
+      "audience_reaction": null,
+      "bt38_adaptation": "She lost the receipt. The shop still found the gift.",
+      "category": "Customer and trade operations",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-breakouts-and-verification.md",
+      "source_entry": "| [Loveneet Valecha](https://www.youtube.com/shorts/f-a-w1eHyQE), Dec 14 | 7,142,562; 556 comments | [Viralshooter](https://viralshooter.com/v/f-a-w1eHyQE): 6.33M at ~4h. Same-account lift not verified; provider indicated below usual and disagreed on baseline level | **She lost the receipt. The shop still found the gift.** Start with the empty envelope; show a voluntary, privacy-preserving gift reference confirming the purchase, not the price. Customer self-service and returns. |",
+      "editorial_scores": [
+        4,
+        5,
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "score": 30,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "_RDpgLDI70c",
+      "creator": "Molly",
+      "original_url": "https://www.youtube.com/shorts/_RDpgLDI70c",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-12",
+      "native_views": 20770159,
+      "native_comments": 541,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 20338999,
+          "basis": "count at 47h",
+          "source_url": "https://chartslist.com/youtube/video/_RDpgLDI70c/alkykt-raht-fyha/"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Cake mishap",
+      "production_evidence": "See linked source entry and checkpoint Creative evidence section; a title/thumbnail is not a playback review.",
+      "audience_reaction": null,
+      "bt38_adaptation": "The name was right. The date was wrong.",
+      "category": "Integrations and workflow automation",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-breakouts-and-verification.md",
+      "source_entry": "| [Molly](https://www.youtube.com/shorts/_RDpgLDI70c), Dec 12 | 20,770,159; 541 comments | [ChartsList](https://chartslist.com/youtube/video/_RDpgLDI70c/alkykt-raht-fyha/): 20.34M at 47h, 433K/h since upload, not instantaneous | **They spelt her name right. The date was wrong.** Smash-cut from icing the right name to the corrected date trapped in a message thread. Save the occasion by acting on one confirmed proof. Order amendments and workflow approvals. |",
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5
+      ],
+      "score": 34,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "vdXPKVQHE94",
+      "creator": "Prototype Leaked",
+      "original_url": "https://www.youtube.com/shorts/vdXPKVQHE94",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-12",
+      "native_views": 28177741,
+      "native_comments": 104,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 16000000,
+          "basis": "approximate 24h gain",
+          "source_url": "https://viralshooter.com/v/vdXPKVQHE94"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Visual escalation",
+      "production_evidence": "See linked source entry and checkpoint Creative evidence section; a title/thumbnail is not a playback review.",
+      "audience_reaction": "One sampled viewer objected to the AI use; not a representative sample.",
+      "bt38_adaptation": "The café's free-cookie offer worked too well",
+      "category": "Customer and trade operations",
+      "checkpoint": "../checkpoints/2026-12-14-performance-first-breakouts-and-verification.md",
+      "source_entry": "| [Prototype Leaked](https://www.youtube.com/shorts/vdXPKVQHE94), Dec 12 | 28,177,741; 104 comments | [Viralshooter](https://viralshooter.com/v/vdXPKVQHE94) reported ~16M gained in 24h | **The café’s free-cookie offer worked too well.** Open on one token crossing back and forth as cookies pile up. Show the limit applied to the offer, not the customer. Exception handling and customer loyalty. Clearly illustrative. |",
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        3,
+        4
+      ],
+      "score": 31,
+      "new_in_this_pass": false
+    },
+    {
+      "id": "Uq8JZ4B-cKE",
+      "creator": "Karina K Arabic",
+      "original_url": "https://www.youtube.com/shorts/Uq8JZ4B-cKE",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-14",
+      "native_views": 725565,
+      "native_comments": 2,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 569402,
+          "basis": "count at ~2–3h",
+          "source_url": "https://viralshooter.com/v/Uq8JZ4B-cKE"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Oversized familiar object",
+      "production_evidence": "Arabic title and native view count confirmed. Oversized Oreo is the title proposition; timed playback and audio not confirmed.",
+      "audience_reaction": null,
+      "bt38_adaptation": "Why did the shop make the display box ten times bigger?",
+      "category": "Customer and trade operations",
+      "checkpoint": null,
+      "source_entry": null,
+      "editorial_scores": [
+        4,
+        5,
+        5,
+        4,
+        4,
+        3,
+        4
+      ],
+      "score": 29,
+      "new_in_this_pass": true
+    },
+    {
+      "id": "-LFI0syPEak",
+      "creator": "Fit Arshia",
+      "original_url": "https://www.youtube.com/shorts/-LFI0syPEak",
+      "platform": "YouTube Shorts",
+      "published_date": "2026-12-14",
+      "native_views": 666520,
+      "native_comments": 1421,
+      "observation_date_utc": "2026-12-14",
+      "growth_snapshots": [
+        {
+          "views": 512660,
+          "basis": "count at ~2–3h",
+          "source_url": "https://viralshooter.com/v/-LFI0syPEak"
+        }
+      ],
+      "same_account_age_matched_lift": null,
+      "storytelling_format": "Two-difference challenge",
+      "production_evidence": "Native count confirmed. Two-difference hook is title-based; actual shot order, audio and audience sentiment unknown.",
+      "audience_reaction": null,
+      "bt38_adaptation": "The two queues looked the same. Which one moved faster?",
+      "category": "Scalable systems",
+      "checkpoint": null,
+      "source_entry": null,
+      "editorial_scores": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        5
+      ],
+      "score": 33,
+      "new_in_this_pass": true
+    }
+  ]
+}
