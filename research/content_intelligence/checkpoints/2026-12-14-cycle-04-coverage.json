@@ -1,0 +1,48 @@
+{
+  "window": {
+    "start": "2026-12-14T14:39:38.381Z",
+    "cutoff": "2026-12-13T14:39:38.381Z"
+  },
+  "actual": {
+    "new_ids": 174,
+    "index_response": 162,
+    "index_empty": 12,
+    "regional_and_natural_language_queries": 16,
+    "result_urls_pooled": 785,
+    "qualifying": 0
+  },
+  "cumulative": {
+    "attempted": 774,
+    "completed": 742,
+    "blocked": 22,
+    "failed": 10,
+    "unattempted": 99226
+  },
+  "routes": {
+    "YouTube": {
+      "index-response": 48
+    },
+    "Instagram": {
+      "index-empty": 6
+    },
+    "LinkedIn": {
+      "index-response": 6
+    },
+    "X": {
+      "index-response": 6
+    },
+    "Threads": {
+      "index-empty": 6
+    },
+    "Reddit": {
+      "index-response": 48
+    },
+    "Bluesky": {
+      "index-response": 6
+    },
+    "Web and communities": {
+      "index-response": 48
+    }
+  },
+  "notes": "Index response includes empty results and is not a native platform search. Group URLs are pooled across expressions. No direct TikTok or Facebook route queries in cycle 04; earlier access limits remain."
+}
