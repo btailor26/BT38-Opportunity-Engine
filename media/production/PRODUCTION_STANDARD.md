@@ -9,6 +9,25 @@ Use the same production engine to tell different stories, not the same story wit
 | [TikTok reference](https://www.tiktok.com/@mrbombastic_53/video/7706550420503547143) and [matched original tutorial](https://www.youtube.com/watch?v=rzxeaKXTiQA). The tutorial transcript shows the example first (0:00–0:37), breaks down style (0:37–1:37), then works from a still to a short motion test (1:37–3:32). Full uninterrupted TikTok playback wasn't verified. | Show the payoff or danger immediately. Lock the look before producing the whole piece. Set foreground, middle and background for depth; pay attention to what actually moves relative to the scene. | Do not copy the reference characters or borrow its tools or paid workflow. Its self-reported laptop/GPU performance is not a BT38 benchmark. |
 | [Instagram reference](https://www.instagram.com/reel/Df0vFq-CBwS/). Observed visual samples, not continuous audio: robot arm moves the same reel card near 0:04; manual/automatic and timeline beats around 0:10–0:18; one continuing example runs through the middle; distribution and selection appear later, with a visual callback at the end. | Make information behave like something a person or machine can move. Keep the same recognizable object through the workflow. Switch visuals when the action changes, with purposeful light/dark contrast and a callback. | The source's exact speech, timing and every cut were not independently verified. Do not copy logos or claims from that reel as BT38 assets or results. |
 
+## Permanent Reel and Short formula
+
+Keep the same sequence across Reels and Shorts; vary the customer, problem, products and action, not the format:
+
+**Hook → Order / Event → BT38 system sync → Delivery / Action → Transformation → Payoff → Engagement request**
+
+- **Hook:** Open on a compelling action, visual question or consequence. No logo or branded intro.
+- **Order / Event:** Follow one customer and the event that starts the story. Use genuine customer evidence when available and authorised. If the scenario or order is staged, label it illustrative and never imply it is a verified customer transaction.
+- **BT38 system sync:** Show one small story-relevant system moment as the solution works (for example, the same order reference moving from the source to one confirmed record). Keep it brief, plain and readable. No full dashboard tour, product pitch or suggestion of a marketplace endorsement. Do not claim a live integration or result based on a mock-up.
+- **Delivery / Action:** Show what the person or business actually does as a result. Keep actual movement, physical contact and camera framing tied to the script. A moving prop over a frozen body is not adequate when the story calls for hand interaction.
+- **Transformation / Payoff:** Show what changed and why the viewer should care. Use bright, clean, premium lighting, professional narration and the existing 1080 × 1920 vertical master. Do not turn the transformation into an advert.
+- **Engagement request:** After the payoff has landed, integrate a brief request into the continuing shot, spoken, on screen or both. Rotate wording. No standalone closing card and no logo, watermark, branded intro or branded outro unless explicitly requested. Do not cut away from the payoff simply to make room for the request.
+
+Underneath the seven beats, preserve **Past → Present → Transformation → Future**: show the starting need, the working intervention, visible change, and the resulting benefit.
+
+### Required value cue
+
+Every Reel and Short must show a concrete financial or operational benefit. Pair an audible cha-ching or equivalent value cue with a brief floating money or value graphic and a short, readable status such as **Sale captured**, **Synced correctly**, **Stock updated**, **Error prevented**, **Time saved** or **Waste reduced**. Time the cue to the story event that supports it. Use an unpriced or non-currency graphic when appropriate. Do not invent revenue, profit, savings, hours, or prevented errors; the cue should clarify the supported outcome, not distract from it.
+
 ## Editorial and visual rules
 
 1. **Start with evidence inside two seconds.** Show the odd one out, the parcel about to cross the wrong boundary or the worker juggling four order queues. Then narrate the question or risk. No logo intro, setup slide or silent establishing shot.
