@@ -301,3 +301,8 @@ Track research quality (unique verified signals, corroboration, forecast accurac
 ### 8. Implementation and reporting gate
 
 This section defines the approved workflow direction and evidence contract; it does not claim that live research connectors, automated ingestion, forecast processing or daily reporting are implemented. First audit the existing engine code, configuration, storage, source access and tests; align any implementation with this specification and validate representative evidence, duplicates, uncertainty, qualification and safe output. Verify that existing workflows remain intact. Run a manual end-to-end intelligence review before enabling a daily reporting schedule. Daily report automation requires a separate explicit approval after this workflow is validated. No new scheduling, deployment or production application changes are authorised by this update.
+
+
+## BT38 content intelligence search library (14 December 2026)
+
+The [100,000-query discovery library](research/content_intelligence/README.md) is an additive, verified corpus for Cofi, covering ten platform routes. Generate complete or platform/batch CSVs locally with the standard-library generator. It does not execute searches or change prospect qualification, state, schedules or publication approval. Audit the existing foundation and run a permitted live pilot across all routes before scaling. See the linked runbook for coverage, checkpoints and evidence requirements.
