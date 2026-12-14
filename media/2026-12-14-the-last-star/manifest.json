@@ -1,0 +1,55 @@
+{
+  "title": "The Last Star — approved Christmas carousels",
+  "publication_status": "not published by the Dot",
+  "posts": [
+    {
+      "targets": [
+        "Instagram @bt38media",
+        "Facebook Page 61597158968720"
+      ],
+      "caption_file": "Post-1/caption.txt",
+      "images": [
+        {
+          "file": "Post-1/Recast-Post-1-01-Past.jpg",
+          "sha256": "5ce1dab871d81efb72ccfaa05d7a5fcdfc9847792169c706bbb76bed65d51a69"
+        },
+        {
+          "file": "Post-1/Recast-Post-1-02-Present.jpg",
+          "sha256": "340887dbb9f522dec5b16cda37af8270d624b20739700db2a131cc46f4fcef6a"
+        },
+        {
+          "file": "Post-1/Recast-Post-1-03-Transformation.jpg",
+          "sha256": "deecd954e17c6bc3359b243a9d11e35e2f4579b7bf5b33862579bbf5923af4a6"
+        },
+        {
+          "file": "Post-1/Recast-Post-1-04-Future.jpg",
+          "sha256": "7822695a320084f2a1dc541bee6d6a9c64b7c8a3c67c309625a3802fc03da005"
+        }
+      ]
+    },
+    {
+      "targets": [
+        "LinkedIn company Page 147074839"
+      ],
+      "caption_file": "Post-2/caption.txt",
+      "images": [
+        {
+          "file": "Post-2/Recast-Post-2-01-Past.jpg",
+          "sha256": "386ac871ad86686c090f3027ef424f15b46cfef9217a23a8e4e8236f4c10f44e"
+        },
+        {
+          "file": "Post-2/Recast-Post-2-02-Present.jpg",
+          "sha256": "c1ffe9ea866105a198a59a2ea42e10801b742f40a788d0af3502581e15f15997"
+        },
+        {
+          "file": "Post-2/Recast-Post-2-03-Transformation.jpg",
+          "sha256": "900dab3cf1e763fd70d954ab2e74e21ae25bc6a7b6e8a114e2bee572dd3d5f9c"
+        },
+        {
+          "file": "Post-2/Recast-Post-2-04-Future.jpg",
+          "sha256": "48971e6a63aff3d17639e8a8a40aedd28349ecc399cead8a603ce7c5ef711b7c"
+        }
+      ]
+    }
+  ]
+}
