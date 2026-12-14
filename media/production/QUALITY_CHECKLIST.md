@@ -10,12 +10,14 @@
 
 ## Visual/editorial (approve before release)
 
+- Compare composition, legibility, shot rhythm and narration against **Your Parcel Is Late — Live Action YouTube Short**. Check every close-up, track, push-in and pullback has a clear subject and preserves detail, proportions and readable text.
+
 - Check the exact resolved brief and source ledger. Illustrative figures, scenes and brands are not real customer data or growth results.
 - Verify that the cut tells a complete **Past → Present → Transformation → Future** story. The change must be visible, the outcome clear, and the closing beat should still deliver the payoff.
 - **Engagement release gate:** Every Reel, Short and long-form export includes a short, natural request to follow, like, share or repost. Record the wording, timecode and whether it is spoken, on screen or both. Rotate the wording across releases. Confirm the request comes after the hook, does not compete with narration or important action, and leaves the payoff intact. Verify text contrast, legibility, timing and safe-zone placement on the rendered export; verify spoken delivery against the finished mix.
 - Reject unrequested logos or watermarks, branded introductions or endings, sales pitches and website promotion. Check the approved brief for any explicit logo or watermark exception. Narration must remain professional and visual quality consistent throughout.
 - Watch each part of the master with its finished mix. Compare the captions and spoken words; optional offline ASR assists with verifying content, but does not judge performance, pronunciation or intelligibility by itself.
-- At opening, midpoint and payoff check character posture, arms/feet/hand contact, product orientation and safe outlines; image itself never zooms or stretches. Check the camera move is a world-space move rather than scaling a still.
+- At opening, midpoint and payoff check character posture, arms/feet/hand contact, product orientation and safe outlines; the artwork never stretches. For photographic edits, verify that any intentional reframing follows a clear focal point and is not a substitute for real physical motion.
 - Check one thing is perceptibly changing every 1–2 seconds: a movement, action, revelation or cut, not decorative noise. Monitor exposure, depth, readable counters, physical scale, low distraction, stock-hold polarity and destination updates.
 - Review audio, titles and outcomes at least once without the storyboard. If it is unclear where an item went or why it moved, fix the shot. Cover text must fit both crops. Keep an editorial approval sign-off separate from technical QA.
 
