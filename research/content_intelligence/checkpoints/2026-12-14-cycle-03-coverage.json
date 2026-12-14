@@ -1,0 +1,43 @@
+{
+  "window": {
+    "start": "2026-12-14T14:30:59.137Z",
+    "cutoff": "2026-12-13T14:30:59.137Z"
+  },
+  "new_exact": 220,
+  "all_attempted": 600,
+  "library_status": {
+    "completed": 568,
+    "blocked": 22,
+    "failed": 10
+  },
+  "never_attempted": 99400,
+  "additional_natural": 12,
+  "main_route_counts": {
+    "Bluesky": {
+      "index-response": 4
+    },
+    "Instagram": {
+      "index-empty": 4
+    },
+    "LinkedIn": {
+      "index-response": 8
+    },
+    "Reddit": {
+      "index-response": 64
+    },
+    "Threads": {
+      "index-empty": 4
+    },
+    "Web and communities": {
+      "index-response": 64
+    },
+    "X": {
+      "index-response": 8
+    },
+    "YouTube": {
+      "index-response": 64
+    }
+  },
+  "direct_shaped_distinct": 51,
+  "verified_breakouts_this_pass": 0
+}
