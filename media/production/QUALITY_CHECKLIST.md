@@ -10,7 +10,9 @@
 
 ## Visual/editorial (approve before release)
 
-- Compare composition, legibility, shot rhythm and narration against **Your Parcel Is Late — Live Action YouTube Short**. Check that each wide shot, close-up and overhead view is a separately composed stable shot. Reject animated full-image crop, zoom, pan, stretch or background motion. Verify fixed background landmarks and scene scale across the shot and that the intended body parts or props actually move.
+- Apply the [live-action footage gate](LIVE_ACTION_WORKFLOW.md): every story-critical action must be visible in cleared moving footage, with verified shot continuity and dedicated caption space. Stop if footage or usage rights are missing.
+
+- Compare composition, legibility, shot rhythm and narration against **Dispatched on Time — Delivered Late — Live Action Final**. Check that each wide shot, close-up and overhead view is a separately composed stable shot. Reject animated full-image crop, zoom, pan, stretch or background motion. Verify fixed background landmarks and scene scale across the shot and that the intended body parts or props actually move.
 
 - Check the exact resolved brief and source ledger. Illustrative figures, scenes and brands are not real customer data or growth results.
 - Verify that the cut tells a complete **Past → Present → Transformation → Future** story. The change must be visible, the outcome clear, and the closing beat should still deliver the payoff.
