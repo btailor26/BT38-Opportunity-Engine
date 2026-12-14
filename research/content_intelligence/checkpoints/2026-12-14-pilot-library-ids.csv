@@ -1,0 +1,23 @@
+﻿id,route,source,outcome
+CI010416,Instagram,public web index,indexed-response
+CI000428,YouTube,public web index,indexed-response
+CI010021,Instagram,public web index,indexed-response
+CI020470,TikTok,public web index,blocked
+CI025388,TikTok,public web index,blocked
+CI002489,YouTube,public web index,indexed-response
+CI031507,Facebook,public web index,blocked
+CI030572,Facebook,public web index,blocked
+CI050263,X,public web index,indexed-response
+CI041699,LinkedIn,public web index,indexed-response
+CI053088,X,public web index,indexed-response
+CI041738,LinkedIn,public web index,indexed-response
+CI080483,Bluesky,public web index,indexed-response
+CI060142,Threads,public web index,indexed-response
+CI061006,Threads,public web index,indexed-response
+CI080057,Bluesky,public web index,indexed-response
+CI071270,Reddit,public web index,indexed-response
+CI070229,Reddit,public web index,indexed-response
+CI092038,Web and communities,public web index,indexed-response
+CI093692,Web and communities,public web index,indexed-response
+CI002489,YouTube,native YouTube search,native-completed
+CI093692,Web and communities,public forum search API,error

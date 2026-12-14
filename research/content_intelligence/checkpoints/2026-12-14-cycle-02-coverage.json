@@ -1,0 +1,115 @@
+{
+  "window": {
+    "start": "2026-12-14T14:23:19.453Z",
+    "cutoff": "2026-12-13T14:23:19.453Z"
+  },
+  "total": 415,
+  "earlier_library": 20,
+  "new_library": 360,
+  "lifetime_attempted": 380,
+  "unattempted": 99620,
+  "status": {
+    "index-response": 344,
+    "index-empty": 24,
+    "blocked": 26,
+    "error": 12,
+    "native-completed": 9
+  },
+  "routes": {
+    "Bluesky": {
+      "attempted": 16,
+      "library": 12,
+      "statuses": {
+        "index-response": 12,
+        "error": 2,
+        "blocked": 2
+      }
+    },
+    "Facebook": {
+      "attempted": 12,
+      "library": 8,
+      "statuses": {
+        "blocked": 12
+      }
+    },
+    "Instagram": {
+      "attempted": 12,
+      "library": 8,
+      "statuses": {
+        "index-empty": 12
+      }
+    },
+    "LinkedIn": {
+      "attempted": 12,
+      "library": 8,
+      "statuses": {
+        "index-response": 12
+      }
+    },
+    "Reddit": {
+      "attempted": 104,
+      "library": 100,
+      "statuses": {
+        "index-response": 104
+      }
+    },
+    "Regional": {
+      "attempted": 8,
+      "library": 0,
+      "statuses": {
+        "index-response": 8
+      }
+    },
+    "Threads": {
+      "attempted": 12,
+      "library": 8,
+      "statuses": {
+        "index-empty": 12
+      }
+    },
+    "TikTok": {
+      "attempted": 12,
+      "library": 8,
+      "statuses": {
+        "blocked": 12
+      }
+    },
+    "Web and communities": {
+      "attempted": 108,
+      "library": 100,
+      "statuses": {
+        "index-response": 92,
+        "error": 10,
+        "native-completed": 6
+      }
+    },
+    "X": {
+      "attempted": 12,
+      "library": 8,
+      "statuses": {
+        "index-response": 12
+      }
+    },
+    "YouTube": {
+      "attempted": 107,
+      "library": 100,
+      "statuses": {
+        "index-response": 104,
+        "native-completed": 3
+      }
+    }
+  },
+  "index_group_count": 98,
+  "index_distinct_nonblocked": 1398,
+  "index_direct_distinct_nonblocked": 88,
+  "qualified": 0,
+  "direct_link_shapes": {
+    "YouTube natural": 0,
+    "YouTube library": 0,
+    "Reddit natural": 5,
+    "Reddit library": 8,
+    "Web and communities natural": 2,
+    "Web and communities library": 0,
+    "Regional regional": 4
+  }
+}
