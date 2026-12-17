@@ -47,6 +47,19 @@ jobs:
       - name: Install upstream lite edition
         working-directory: integrations/contentskills
         run: npm run setup -- --lite
+      - name: Diagnose headless browser prerequisites
+        working-directory: integrations/contentskills
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome="$(node --input-type=module -e "import {browserBinary} from './.pipeline/pipeline/tools.mjs'; console.log(browserBinary())")"
+          echo "Headless binary: $chrome"
+          ldd "$chrome" | tee "$RUNNER_TEMP/contentskills-browser-libraries.log"
+          if grep -q 'not found' "$RUNNER_TEMP/contentskills-browser-libraries.log"; then
+            echo "::error::Headless browser has unresolved system dependencies"
+          fi
+          "$chrome" --version
+          sysctl kernel.unprivileged_userns_clone kernel.apparmor_restrict_unprivileged_userns || true
       - name: Start local-only studio and run synthetic upstream test
         working-directory: integrations/contentskills
         shell: bash
@@ -64,6 +77,15 @@ jobs:
           assert s.startswith("#!/usr/bin/env node\n")
           s = s.replace("#!/usr/bin/env node\n", "#!/usr/bin/env node\nimport { writeFileSync } from 'node:fs';\n", 1)
           p.write_text(s.replace(needle, needle + "\n  writeFileSync(process.env.SAMPLE_MP4, Buffer.from(await (await fetch(cut.url)).arrayBuffer()));\n  expect(make.status === 'succeeded', 'the upstream rendering quality check passes');"))
+          PY
+          # Keep the full synthetic-render exception instead of upstream's 300-character tail.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/smoke.mjs')
+          s = p.read_text()
+          needle = 'stills.error.slice(-300)'
+          assert s.count(needle) == 1
+          p.write_text(s.replace(needle, 'stills.error'))
           PY
           node --check scripts/smoke.mjs
           npm start > "$RUNNER_TEMP/contentskills-server.log" 2>&1 &
@@ -86,7 +108,10 @@ jobs:
         run: |
           set -euo pipefail
           sample="$RUNNER_TEMP/contentskills-result/sample.mp4"
-          test -s "$sample"
+          if ! test -s "$sample"; then
+            echo "::error::No sample produced; inspect smoke.log for the original render error"
+            exit 1
+          fi
           ffprobe -v error -show_streams -show_format -of json "$sample" > "$RUNNER_TEMP/contentskills-result/ffprobe.json"
           ffmpeg -v error -i "$sample" -f null -
           python3 - <<'PY'
