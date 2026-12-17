@@ -37,7 +37,7 @@ jobs:
       - name: Install system prerequisites
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng libegl1 libgl1 libgbm1 libnss3 libasound2t64
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng libegl1 libgl1 libgbm1 libnss3 libasound2t64 xvfb xauth libgl1-mesa-dri libglx-mesa0
           node --version
           uv --version
           ffmpeg -version | head -1
@@ -146,7 +146,12 @@ jobs:
           PY
           node --check scripts/smoke.mjs
           node --check pipeline/browser.mjs
-          npm start > "$RUNNER_TEMP/contentskills-server.log" 2>&1 &
+          # Use one authenticated virtual X display for the studio and its child workers.
+          # The upstream transition engine uses the default GLX backend, which requires DISPLAY.
+          xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX -nolisten tcp" bash -euc '
+            .pipeline/.tools/venv-effects/bin/python -c "import moderngl; c=moderngl.create_standalone_context(require=330); print(c.info[\x27GL_RENDERER\x27], c.version_code); c.release()"
+            exec npm start
+          ' > "$RUNNER_TEMP/contentskills-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           ready=0
@@ -158,7 +163,11 @@ jobs:
             kill -0 "$server" 2>/dev/null || break
             sleep 2
           done
-          test "$ready" = 1
+          if test "$ready" != 1; then
+            sed -E '/csk_|token|authorization|secret|api.key/Id' "$RUNNER_TEMP/contentskills-server.log"
+            exit 1
+          fi
+          grep -E 'llvmpipe|softpipe|Mesa|OpenGL' "$RUNNER_TEMP/contentskills-server.log" || true
           npm run smoke 2>&1 | tee "$RUNNER_TEMP/contentskills-result/smoke.log"
       - name: Measure and verify actual output
         if: always()
