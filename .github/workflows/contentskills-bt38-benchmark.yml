@@ -1,0 +1,214 @@
+name: ContentSkills BT38 representative stock video benchmark
+
+on:
+  push:
+    branches: [integration/contentskills]
+    paths: [.github/workflows/contentskills-bt38-benchmark.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contentskills-bt38-benchmark
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      CI: 'true'
+      JOB_TIMINGS: 'true'
+    steps:
+      - name: Check out pinned integration
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - name: Install system prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng libegl1 libgl1 libgbm1 libnss3 libasound2t64 xvfb xauth libgl1-mesa-dri libglx-mesa0
+          node --version
+          uv --version
+          ffmpeg -version | head -1
+          free -h
+          df -h .
+          test "$(git -C integrations/contentskills rev-parse HEAD)" = 003a60a6f9135980ea519210d33c5bf113b76329
+      - name: Install upstream lite edition
+        working-directory: integrations/contentskills
+        run: npm run setup -- --lite
+      - name: Diagnose headless browser prerequisites
+        working-directory: integrations/contentskills
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome="$(node --input-type=module -e "import {browserBinary} from './.pipeline/pipeline/tools.mjs'; console.log(browserBinary())")"
+          echo "Headless binary: $chrome"
+          ldd "$chrome" | tee "$RUNNER_TEMP/contentskills-browser-libraries.log"
+          if grep -q 'not found' "$RUNNER_TEMP/contentskills-browser-libraries.log"; then
+            echo "::error::Headless browser has unresolved system dependencies"
+          fi
+          "$chrome" --version
+          sysctl kernel.unprivileged_userns_clone kernel.apparmor_restrict_unprivileged_userns || true
+          # Actually start Chrome with the sandbox enabled, rather than checking --version only.
+          # Ubuntu may deny user namespaces to downloaded binaries; use the runner's installed
+          # Chrome if it can start with its sandbox intact. Never use --no-sandbox or change sysctls.
+          python3 - "$chrome" <<'PY'
+          import os, sys, subprocess, tempfile, time, shutil
+          from pathlib import Path
+          candidates = [sys.argv[1], '/opt/google/chrome/chrome', shutil.which('google-chrome'), shutil.which('chromium')]
+          seen = set()
+          for candidate in candidates:
+              if not candidate or not os.path.isfile(candidate) or candidate in seen:
+                  continue
+              seen.add(candidate)
+              with tempfile.TemporaryDirectory() as profile, tempfile.TemporaryFile() as log:
+                  p = subprocess.Popen([candidate, '--headless', '--remote-debugging-port=0', '--hide-scrollbars', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--user-data-dir='+profile, 'about:blank'], stdout=log, stderr=log)
+                  ready = False
+                  try:
+                      for _ in range(80):
+                          log.seek(0)
+                          out = log.read().decode(errors='replace')
+                          if 'DevTools listening on ws://' in out:
+                              ready = True
+                              break
+                          if p.poll() is not None:
+                              break
+                          time.sleep(.125)
+                  finally:
+                      if p.poll() is None:
+                          p.terminate()
+                          try: p.wait(timeout=5)
+                          except subprocess.TimeoutExpired:
+                              p.kill()
+                              p.wait()
+                      log.seek(0)
+                      print(f'Browser preflight {candidate}: {log.read().decode(errors="replace")}')
+                  if ready:
+                      with open(os.environ['GITHUB_ENV'], 'a') as env:
+                          env.write(f'CHROME_PATH={candidate}\n')
+                      print('Sandboxed Chrome startup passed.')
+                      break
+          else:
+              raise SystemExit('No sandboxed browser can start on this runner; see exact Chrome errors above.')
+          PY
+      - name: Start local-only studio and run synthetic upstream test
+        working-directory: integrations/contentskills
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/contentskills-result"
+          export SAMPLE_MP4="$RUNNER_TEMP/contentskills-result/sample.mp4"
+          # The upstream fixture deletes its test project. Preserve only its synthetic MP4 before cleanup.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/smoke.mjs')
+          s = p.read_text()
+          needle = "  expect((await fetch(cut.url)).ok, 'and can be downloaded through its link');"
+          assert s.count(needle) == 1
+          assert s.startswith("#!/usr/bin/env node\n")
+          s = s.replace("#!/usr/bin/env node\n", "#!/usr/bin/env node\nimport { writeFileSync } from 'node:fs';\n", 1)
+          p.write_text(s.replace(needle, needle + "\n  writeFileSync(process.env.SAMPLE_MP4, Buffer.from(await (await fetch(cut.url)).arrayBuffer()));\n  expect(make.status === 'succeeded', 'the upstream rendering quality check passes');"))
+          PY
+          # Keep the full synthetic-render exception instead of upstream's 300-character tail.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/smoke.mjs')
+          s = p.read_text()
+          needle = 'stills.error.slice(-300)'
+          assert s.count(needle) == 1
+          p.write_text(s.replace(needle, 'stills.error'))
+          PY
+          # The upstream job.error is itself only 12 lines. Capture job.log at its source.
+          # Also avoid waiting for a second exit event if Chrome has already died by signal.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/smoke.mjs')
+          s = p.read_text()
+          needle = "    if (job.status === 'succeeded' || job.status === 'failed') return job;"
+          assert s.count(needle) == 1
+          p.write_text(s.replace(needle, "    if (job.status === 'failed') console.error('FULL WORKER LOG:', job.log ?? job.error ?? 'no log');\n" + needle))
+          p = Path('pipeline/browser.mjs')
+          s = p.read_text()
+          needle = "    chrome.kill(); await new Promise(r => chrome.exitCode === null ? chrome.once('exit', r) : r());"
+          assert s.count(needle) == 1
+          p.write_text(s.replace(needle, "    if (chrome.exitCode === null && chrome.signalCode === null) {\n      await new Promise(r => { chrome.once('exit', r); chrome.kill(); });\n    }"))
+          PY
+          # Representative synthetic scenario for integration benchmarking, not a publishing job.
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p = Path('scripts/smoke.mjs')
+          s = p.read_text()
+          start = s.index('const storyboard = {')
+          end = s.index('\n};', start) + len('\n};')
+          scenario = json.loads(r'''{"title":"Four stores. One item left.","theme":"minimal","visuals":"minimal","voice":{"provider":"kokoro","voice":"af_maple","speed":0.96},"music":{"name":"smoke-bed","gain":-30,"duck":7},"shots":[{"id":"stock","duration":4.3,"narration":"Four online stores. One item left in stock. Each shop thinks it has one.","candidates":[{"background":{"piece":"scenes/tile-pool","props":{"mode":"light","title":"4 STORES · 1 ITEM","sub":"ILLUSTRATIVE STOCK RECORDS","tiles":[{"icon":"icon:globe","label":"Shop A · 1","at":0.25},{"icon":"icon:globe","label":"Shop B · 1","at":0.65},{"icon":"icon:globe","label":"Shop C · 1","at":1.05},{"icon":"icon:globe","label":"Shop D · 1","at":1.45}]}},"status":"usable"}]},{"id":"oversell","duration":4.5,"narration":"Two customers order at once. One gets the parcel. The other gets a cancellation.","transition":{"name":"punch_zoom","seconds":0.2},"candidates":[{"background":{"piece":"scenes/check-rows","props":{"mode":"dark","title":"Two orders","sub":"ONLY ONE ITEM AVAILABLE","status":null,"badge":null,"rows":[{"icon":"check","label":"Order 001","chip":"DISPATCHED","tone":"green","at":0.45},{"icon":"doc","label":"Order 002","chip":"CANCELLED","tone":"red","at":2.15}]}},"status":"usable"}]},{"id":"connect","duration":4.8,"narration":"Connect the stores to one live stock record. Every confirmed sale updates every channel.","transition":{"name":"punch_zoom","seconds":0.2},"candidates":[{"background":{"piece":"scenes/step-rail","props":{"mode":"light","title":"ONE LIVE STOCK RECORD","steps":[{"label":"Confirm the order","at":0.4},{"label":"Reserve the item","at":1.1},{"label":"Update all stores","at":2.1}],"tagAt":null}},"status":"usable"}]},{"id":"result","duration":4.5,"narration":"Now the last item sells once, not twice. One stock figure. One reliable operation.","transition":{"name":"punch_zoom","seconds":0.2},"candidates":[{"background":{"piece":"scenes/funnel","props":{"mode":"dark","title":"AFTER SYNCHRONISATION","rows":[{"value":4,"label":"Connected stores","at":0.2},{"value":1,"label":"Order fulfilled","at":0.9},{"value":0,"label":"Stock remaining","at":1.8}],"colors":["#3b5bdb","#22c55e","#22c55e"],"stamp":null}},"status":"usable"}]}]}''')
+          p.write_text(s[:start] + 'const storyboard = ' + json.dumps(scenario, ensure_ascii=False) + ';' + s[end:])
+          PY
+          node --check scripts/smoke.mjs
+          node --check pipeline/browser.mjs
+          # Use one authenticated virtual X display for the studio and its child workers.
+          # The upstream transition engine uses the default GLX backend, which requires DISPLAY.
+          xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX -nolisten tcp" bash -euc '
+            .pipeline/.tools/venv-effects/bin/python -c "import moderngl; c=moderngl.create_standalone_context(require=330); print(\"OpenGL context version:\", c.version_code); c.release()"
+            exec npm start
+          ' > "$RUNNER_TEMP/contentskills-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 90); do
+            if test -f .data/local.json && curl --silent --max-time 2 -o /dev/null http://localhost:4000/v1/me && curl --silent --max-time 2 -o /dev/null http://localhost:4100/mcp; then
+              ready=1
+              break
+            fi
+            kill -0 "$server" 2>/dev/null || break
+            sleep 2
+          done
+          if test "$ready" != 1; then
+            sed -E '/csk_|token|authorization|secret|api.key/Id' "$RUNNER_TEMP/contentskills-server.log"
+            exit 1
+          fi
+          grep -E 'llvmpipe|softpipe|Mesa|OpenGL' "$RUNNER_TEMP/contentskills-server.log" || true
+          npm run smoke 2>&1 | tee "$RUNNER_TEMP/contentskills-result/smoke.log"
+      - name: Measure and verify actual output
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          sample="$RUNNER_TEMP/contentskills-result/sample.mp4"
+          if ! test -s "$sample"; then
+            echo "::error::No sample produced; inspect smoke.log for the original render error"
+            exit 1
+          fi
+          ffprobe -v error -show_streams -show_format -of json "$sample" > "$RUNNER_TEMP/contentskills-result/ffprobe.json"
+          ffmpeg -v error -i "$sample" -f null -
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          d = json.loads((Path(os.environ['RUNNER_TEMP'])/'contentskills-result/ffprobe.json').read_text())
+          v = next(s for s in d['streams'] if s['codec_type']=='video')
+          a = next(s for s in d['streams'] if s['codec_type']=='audio')
+          print(f"Video: {v['width']}x{v['height']} {v['avg_frame_rate']} fps {v['codec_name']}; audio: {a['codec_name']}; duration: {d['format']['duration']} s")
+          assert (v['width'],v['height']) == (1080,1920), 'BT38 resolution mismatch'
+          from fractions import Fraction
+          assert Fraction(v['avg_frame_rate']) == 30, 'BT38 frame rate mismatch'
+          assert v['codec_name']=='h264' and a['codec_name']=='aac', 'BT38 codec mismatch'
+          PY
+      - name: Retain synthetic sample and evidence for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bt38-four-stores-video
+          path: ${{ runner.temp }}/contentskills-result/
+          retention-days: 7
+          if-no-files-found: warn
