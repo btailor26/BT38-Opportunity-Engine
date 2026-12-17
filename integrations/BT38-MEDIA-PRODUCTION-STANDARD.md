@@ -13,7 +13,7 @@ This is retrieval and printing, not buying postage. In the verified FBM flow, th
 
 ## Locked sales end card
 
-Use the same layout, case, hierarchy and wording as the last approved BT38 Media reel. Show these three lines in this order, with no extra slogan, phone number or faux button:
+Reuse the [approved sales end-card graphic](./assets/bt38-approved-end-card.png) from the last approved BT38 Media reel. The 1080 × 496 PNG is the card overlay, not a full-height frame. Preserve its aspect ratio, layout, hierarchy and colours; do not redraw or stretch it. Show these three lines in this order, with no extra slogan, phone number or faux button:
 
 ```text
 BT38 MEDIA
