@@ -149,7 +149,7 @@ jobs:
           # Use one authenticated virtual X display for the studio and its child workers.
           # The upstream transition engine uses the default GLX backend, which requires DISPLAY.
           xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX -nolisten tcp" bash -euc '
-            .pipeline/.tools/venv-effects/bin/python -c "import moderngl; c=moderngl.create_standalone_context(require=330); print(c.info[\x27GL_RENDERER\x27], c.version_code); c.release()"
+            .pipeline/.tools/venv-effects/bin/python -c "import moderngl; c=moderngl.create_standalone_context(require=330); print(\"OpenGL context version:\", c.version_code); c.release()"
             exec npm start
           ' > "$RUNNER_TEMP/contentskills-server.log" 2>&1 &
           server=$!
