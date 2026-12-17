@@ -61,8 +61,11 @@ jobs:
           s = p.read_text()
           needle = "  expect((await fetch(cut.url)).ok, 'and can be downloaded through its link');"
           assert s.count(needle) == 1
-          p.write_text("import { writeFileSync } from 'node:fs';\n" + s.replace(needle, needle + "\n  writeFileSync(process.env.SAMPLE_MP4, Buffer.from(await (await fetch(cut.url)).arrayBuffer()));\n  expect(make.status === 'succeeded', 'the upstream rendering quality check passes');"))
+          assert s.startswith("#!/usr/bin/env node\n")
+          s = s.replace("#!/usr/bin/env node\n", "#!/usr/bin/env node\nimport { writeFileSync } from 'node:fs';\n", 1)
+          p.write_text(s.replace(needle, needle + "\n  writeFileSync(process.env.SAMPLE_MP4, Buffer.from(await (await fetch(cut.url)).arrayBuffer()));\n  expect(make.status === 'succeeded', 'the upstream rendering quality check passes');"))
           PY
+          node --check scripts/smoke.mjs
           npm start > "$RUNNER_TEMP/contentskills-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
@@ -76,7 +79,7 @@ jobs:
             sleep 2
           done
           test "$ready" = 1
-          npm run smoke | tee "$RUNNER_TEMP/contentskills-result/smoke.log"
+          npm run smoke 2>&1 | tee "$RUNNER_TEMP/contentskills-result/smoke.log"
       - name: Measure and verify actual output
         if: always()
         shell: bash
