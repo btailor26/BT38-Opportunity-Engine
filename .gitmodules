@@ -1,0 +1,3 @@
+[submodule "integrations/contentskills"]
+	path = integrations/contentskills
+	url = https://github.com/blotato/contentskills.git
