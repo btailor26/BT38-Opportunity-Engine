@@ -60,6 +60,48 @@ jobs:
           fi
           "$chrome" --version
           sysctl kernel.unprivileged_userns_clone kernel.apparmor_restrict_unprivileged_userns || true
+          # Actually start Chrome with the sandbox enabled, rather than checking --version only.
+          # Ubuntu may deny user namespaces to downloaded binaries; use the runner's installed
+          # Chrome if it can start with its sandbox intact. Never use --no-sandbox or change sysctls.
+          python3 - "$chrome" <<'PY'
+          import os, sys, subprocess, tempfile, time, shutil
+          from pathlib import Path
+          candidates = [sys.argv[1], '/opt/google/chrome/chrome', shutil.which('google-chrome'), shutil.which('chromium')]
+          seen = set()
+          for candidate in candidates:
+              if not candidate or not os.path.isfile(candidate) or candidate in seen:
+                  continue
+              seen.add(candidate)
+              with tempfile.TemporaryDirectory() as profile, tempfile.TemporaryFile() as log:
+                  p = subprocess.Popen([candidate, '--headless', '--remote-debugging-port=0', '--hide-scrollbars', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run', '--user-data-dir='+profile, 'about:blank'], stdout=log, stderr=log)
+                  ready = False
+                  try:
+                      for _ in range(80):
+                          log.seek(0)
+                          out = log.read().decode(errors='replace')
+                          if 'DevTools listening on ws://' in out:
+                              ready = True
+                              break
+                          if p.poll() is not None:
+                              break
+                          time.sleep(.125)
+                  finally:
+                      if p.poll() is None:
+                          p.terminate()
+                          try: p.wait(timeout=5)
+                          except subprocess.TimeoutExpired:
+                              p.kill()
+                              p.wait()
+                      log.seek(0)
+                      print(f'Browser preflight {candidate}: {log.read().decode(errors="replace")}')
+                  if ready:
+                      with open(os.environ['GITHUB_ENV'], 'a') as env:
+                          env.write(f'CHROME_PATH={candidate}\n')
+                      print('Sandboxed Chrome startup passed.')
+                      break
+          else:
+              raise SystemExit('No sandboxed browser can start on this runner; see exact Chrome errors above.')
+          PY
       - name: Start local-only studio and run synthetic upstream test
         working-directory: integrations/contentskills
         shell: bash
@@ -87,7 +129,23 @@ jobs:
           assert s.count(needle) == 1
           p.write_text(s.replace(needle, 'stills.error'))
           PY
+          # The upstream job.error is itself only 12 lines. Capture job.log at its source.
+          # Also avoid waiting for a second exit event if Chrome has already died by signal.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/smoke.mjs')
+          s = p.read_text()
+          needle = "    if (job.status === 'succeeded' || job.status === 'failed') return job;"
+          assert s.count(needle) == 1
+          p.write_text(s.replace(needle, "    if (job.status === 'failed') console.error('FULL WORKER LOG:', job.log ?? job.error ?? 'no log');\n" + needle))
+          p = Path('pipeline/browser.mjs')
+          s = p.read_text()
+          needle = "    chrome.kill(); await new Promise(r => chrome.exitCode === null ? chrome.once('exit', r) : r());"
+          assert s.count(needle) == 1
+          p.write_text(s.replace(needle, "    if (chrome.exitCode === null && chrome.signalCode === null) {\n      await new Promise(r => { chrome.once('exit', r); chrome.kill(); });\n    }"))
+          PY
           node --check scripts/smoke.mjs
+          node --check pipeline/browser.mjs
           npm start > "$RUNNER_TEMP/contentskills-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
