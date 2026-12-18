@@ -1,3 +1,39 @@
 [submodule "integrations/contentskills"]
 	path = integrations/contentskills
 	url = https://github.com/blotato/contentskills.git
+
+[submodule "integrations/activepieces"]
+	path = integrations/activepieces
+	url = https://github.com/activepieces/activepieces.git
+
+[submodule "integrations/ollama"]
+	path = integrations/ollama
+	url = https://github.com/ollama/ollama.git
+
+[submodule "integrations/comfyui"]
+	path = integrations/comfyui
+	url = https://github.com/Comfy-Org/ComfyUI.git
+
+[submodule "integrations/kokoro"]
+	path = integrations/kokoro
+	url = https://github.com/hexgrad/kokoro.git
+
+[submodule "integrations/video-studio"]
+	path = integrations/video-studio
+	url = https://github.com/kathan3009/video-studio.git
+
+[submodule "integrations/ffmpeg"]
+	path = integrations/ffmpeg
+	url = https://github.com/FFmpeg/FFmpeg.git
+
+[submodule "integrations/faster-whisper"]
+	path = integrations/faster-whisper
+	url = https://github.com/SYSTRAN/faster-whisper.git
+
+[submodule "integrations/mautic"]
+	path = integrations/mautic
+	url = https://github.com/mautic/mautic.git
+
+[submodule "integrations/espocrm"]
+	path = integrations/espocrm
+	url = https://github.com/espocrm/espocrm.git

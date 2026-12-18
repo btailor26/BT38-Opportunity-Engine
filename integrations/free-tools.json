@@ -1,0 +1,96 @@
+{
+  "budget_gbp": 0,
+  "activation": "disabled_until_local_validation",
+  "existing_contentskills": "retain existing pin",
+  "tools": [
+    {
+      "id": "activepieces",
+      "upstream": "https://github.com/activepieces/activepieces",
+      "path": "integrations/activepieces",
+      "sha": "c90c4de2abc055fbf4549caf065205df629f1485",
+      "module": "control",
+      "license_note": "Community only; review mixed licence",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "ollama",
+      "upstream": "https://github.com/ollama/ollama",
+      "path": "integrations/ollama",
+      "sha": "f15458bf676886a48e2d8792f8cf6735fae19794",
+      "module": "content",
+      "license_note": "MIT; model licences separate",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "comfyui",
+      "upstream": "https://github.com/Comfy-Org/ComfyUI",
+      "path": "integrations/comfyui",
+      "sha": "05a9c9af3146b32e49de607bde0b268eeb929067",
+      "module": "media",
+      "license_note": "GPL-3.0; model licences separate",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "kokoro",
+      "upstream": "https://github.com/hexgrad/kokoro",
+      "path": "integrations/kokoro",
+      "sha": "dfb907a02bba8152ca444717ca5d78747ccb4bec",
+      "module": "media",
+      "license_note": "Apache-2.0",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "video-studio",
+      "upstream": "https://github.com/kathan3009/video-studio",
+      "path": "integrations/video-studio",
+      "sha": "41a408c5a34b1746762709a843d9d1b29e58aee1",
+      "module": "media",
+      "license_note": "MIT; dependencies unverified",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "ffmpeg",
+      "upstream": "https://github.com/FFmpeg/FFmpeg",
+      "path": "integrations/ffmpeg",
+      "sha": "b7fe65b00b6ae48e4409e56ae9aed5a13a0caa91",
+      "module": "media",
+      "license_note": "Build-dependent LGPL/GPL",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "faster-whisper",
+      "upstream": "https://github.com/SYSTRAN/faster-whisper",
+      "path": "integrations/faster-whisper",
+      "sha": "995f3adf91af05bd1f2c1c0646f383e2aa58e918",
+      "module": "media",
+      "license_note": "MIT; model licences separate",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "mautic",
+      "upstream": "https://github.com/mautic/mautic",
+      "path": "integrations/mautic",
+      "sha": "b6a9361e0846323e2927799f2f755bcf5ecb4535",
+      "module": "distribution",
+      "license_note": "Licence review required",
+      "status": "source_pinned_not_installed_or_tested"
+    },
+    {
+      "id": "espocrm",
+      "upstream": "https://github.com/espocrm/espocrm",
+      "path": "integrations/espocrm",
+      "sha": "bf903da69b80d1dfe78c8713b7bd126d25290813",
+      "module": "crm",
+      "license_note": "AGPL-3.0; paid extensions excluded",
+      "status": "source_pinned_not_installed_or_tested"
+    }
+  ],
+  "controls": {
+    "preserve_existing_engine": true,
+    "paid_services": false,
+    "live_outreach": false,
+    "live_publication": false,
+    "hardware": "local benchmark required",
+    "fallback": "use only validated tools; otherwise record blocked and retain draft"
+  }
+}
