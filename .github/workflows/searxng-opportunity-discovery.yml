@@ -1,0 +1,77 @@
+name: One-off SearXNG opportunity discovery
+on:
+  push:
+    branches: [test/searxng-live-20261218]
+    paths: ['.github/workflows/searxng-opportunity-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Start independent SearXNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/searxng-config" "$RUNNER_TEMP/searxng-data"
+          python3 - <<'PY'
+          import os, secrets
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "searxng-config/settings.yml"
+          p.write_text("use_default_settings: true\nsearch:\n  formats:\n    - html\n    - json\n    - csv\n    - rss\nserver:\n  secret_key: '" + secrets.token_urlsafe(32) + "'\n  limiter: false\n")
+          PY
+          docker pull docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker image inspect --format '{{index .RepoDigests 0}}' docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker run -d --name benchmark-searxng -p 127.0.0.1:8080:8080 -v "$RUNNER_TEMP/searxng-config:/etc/searxng" -v "$RUNNER_TEMP/searxng-data:/var/cache/searxng" docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          for i in $(seq 1 40); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:8080/healthz >/dev/null; then
+              echo "SearXNG health endpoint ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 30 benchmark-searxng
+          exit 1
+      - name: Search for actionable public business signals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,time,urllib.parse,urllib.request,re
+          cases=[
+              ("buyer-help-shopify","site:community.shopify.com inventory sync multiple locations help","month","general"),
+              ("buyer-help-shopify","site:community.shopify.com inventory stock mismatch orders help","month","general"),
+              ("buyer-help-reddit","site:reddit.com/r/shopify inventory sync multiple marketplaces need help","month","general"),
+              ("buyer-help-reddit","site:reddit.com/r/ecommerce inventory software warehouse orders recommendation","month","general"),
+              ("buyer-help-reddit","site:reddit.com/r/smallbusiness warehouse inventory spreadsheet orders help","month","general"),
+              ("buyer-help-seller","site:sellercentral.amazon.co.uk/seller-forums inventory sync stock issue orders","month","general"),
+              ("engage-linkedin","site:linkedin.com/posts warehouse inventory stock ecommerce operations challenge","month","general"),
+              ("engage-linkedin","site:linkedin.com/posts ecommerce fulfilment picking packing orders Christmas December 2026","month","general"),
+              ("buyer-company","ecommerce company seeking inventory management warehouse integration software implementation December 2026","month","general"),
+              ("buyer-tender","inventory management warehouse management software procurement tender December 2026","month","general"),
+              ("industry-news","ecommerce retailer warehouse inventory fulfilment disruption stock December 2026","week","news"),
+              ("content-video","!yt warehouse order packing Christmas ecommerce small business December 2026","week",""),
+              ("content-video","!yt inventory stock mismatch ecommerce seller problems warehouse","month",""),
+              ("community-discussion","site:reddit.com ecommerce order fulfillment warehouse shipping Christmas December 2026","week","general"),
+              ("buyer-help-shopify","site:community.shopify.com inventory sync multiple locations December 2026","month","general"),
+              ("engage-linkedin","site:linkedin.com/posts inventory stock management ecommerce integration December 2026","month","general"),
+          ]
+          root="http://127.0.0.1:8080/search?"
+          for ix,(lane,q,tr,cat) in enumerate(cases):
+              p={"q":q,"format":"json","language":"en","time_range":tr}
+              if cat:p["categories"]=cat
+              try:
+                  with urllib.request.urlopen(root+urllib.parse.urlencode(p),timeout=30) as r:
+                      data=json.load(r)
+                  records=[]
+                  for x in data.get("results",[])[:12]:
+                      url=x.get("url","")
+                      if not url.startswith(("http://","https://")):continue
+                      records.append({"title":x.get("title"),"url":url,"excerpt":str(x.get("content") or "")[:550],"date":x.get("publishedDate") or x.get("pubdate"),"engine":x.get("engine"),"duration":x.get("length"),"author":x.get("author") if lane=="content-video" else None})
+                  print("OPPORTUNITY_RESULTS "+json.dumps({"lane":lane,"query":q,"range":tr,"results":records,"errors":data.get("unresponsive_engines")},ensure_ascii=True),flush=True)
+              except Exception as e:print("OPPORTUNITY_ERROR "+json.dumps({"lane":lane,"query":q,"error":str(e)}),flush=True)
+              time.sleep(2)
+          PY
+      - name: Remove isolated runner container
+        if: always()
+        run: docker rm -f benchmark-searxng || true
