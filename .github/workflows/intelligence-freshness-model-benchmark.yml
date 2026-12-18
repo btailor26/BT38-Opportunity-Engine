@@ -1,0 +1,92 @@
+name: One-off intelligence freshness and local model benchmark
+on:
+  push:
+    branches: [test/searxng-live-20261218]
+    paths: ['.github/workflows/intelligence-freshness-model-benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Start independent SearXNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/searxng-config" "$RUNNER_TEMP/searxng-data"
+          python3 - <<'PY'
+          import os, secrets
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "searxng-config/settings.yml"
+          p.write_text("use_default_settings: true\nsearch:\n  formats:\n    - html\n    - json\nserver:\n  secret_key: '" + secrets.token_urlsafe(32) + "'\n  limiter: false\n")
+          PY
+          docker pull docker.io/searxng/searxng:latest
+          docker image inspect --format '{{index .RepoDigests 0}}' docker.io/searxng/searxng:latest
+          docker run -d --name benchmark-searxng -p 127.0.0.1:8080:8080 -v "$RUNNER_TEMP/searxng-config:/etc/searxng" -v "$RUNNER_TEMP/searxng-data:/var/cache/searxng" docker.io/searxng/searxng:latest
+          for i in $(seq 1 40); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:8080/healthz >/dev/null; then
+              echo "SearXNG health endpoint ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 30 benchmark-searxng
+          exit 1
+      - name: Test actual day and week filtering
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.parse, urllib.request, time
+          for label, q, extra in [
+              ('YouTube day', 'inventory management ecommerce', {'engines':'youtube','categories':'videos','time_range':'day'}),
+              ('YouTube week', 'inventory management ecommerce', {'engines':'youtube','categories':'videos','time_range':'week'}),
+              ('Reddit day', 'site:reddit.com inventory sync Shopify', {'time_range':'day'}),
+              ('LinkedIn day', 'site:linkedin.com/posts ecommerce inventory sync', {'time_range':'day'}),
+              ('Web week', 'ecommerce inventory sync', {'time_range':'week'}),
+          ]:
+              try:
+                  endpoint = 'http://127.0.0.1:8080/search?' + urllib.parse.urlencode({'q':q,'format':'json','language':'en',**extra})
+                  with urllib.request.urlopen(endpoint,timeout=35) as r: d=json.load(r)
+                  hits=d['results']
+                  dates=[str(x['publishedDate']) for x in hits if x.get('publishedDate')]
+                  print('FRESHNESS_RESULT '+json.dumps({'lane':label,'total':len(hits),'index_dates':len(dates),'date_samples':dates[:5],'upstream_errors':d.get('unresponsive_engines',[]),'sample_urls':[x.get('url') for x in hits[:2]]}),flush=True)
+              except Exception as e: print('FRESHNESS_RESULT '+json.dumps({'lane':label,'error':str(e)}),flush=True)
+              time.sleep(3)
+          PY
+      - name: Stop test container
+        if: always()
+        run: docker rm -f benchmark-searxng || true
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Start independent Ollama model service
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull ollama/ollama:latest
+          docker run -d --name benchmark-ollama -e OLLAMA_NO_CLOUD=1 -e OLLAMA_CONTEXT_LENGTH=2048 -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 30); do if curl -fsS --max-time 2 http://127.0.0.1:11434/api/tags >/dev/null; then break; fi; sleep 2; done
+          docker exec benchmark-ollama ollama pull gemma4:e2b
+          docker exec benchmark-ollama ollama list
+      - name: Test independent structured output without an API key
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, time
+          schema={'type':'object','properties':{'topic':{'type':'string'},'company':{'type':'string'},'quote':{'type':'string'},'status':{'type':'string','enum':['buyer_request','provider_marketing','unclear']}},'required':['topic','company','quote','status'],'additionalProperties':False}
+          examples=[('buyer','We operate a small online shop and need help integrating inventory across two marketplaces.','buyer_request'),('provider','Example Solutions offers stock integration software to online sellers. Book a demo.','provider_marketing'),('unknown','Someone mentioned stock errors.','unclear')]
+          for label, evidence, expected in examples:
+              p={'model':'gemma4:e2b','stream':False,'format':schema,'options':{'temperature':0,'num_ctx':2048,'num_predict':250},'messages':[{'role':'system','content':'Classify only the supplied text. Choose buyer_request when an operator asks for help, provider_marketing when advertising, otherwise unclear. Company name must be literally in text, otherwise empty. Quote a short exact substring. No invented claims. Output only JSON.'},{'role':'user','content':evidence}]}
+              t=time.monotonic()
+              try:
+                  req=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=json.dumps(p).encode(),headers={'Content-Type':'application/json'})
+                  with urllib.request.urlopen(req,timeout=180) as r: result=json.load(r)
+                  obj=json.loads(result['message']['content'])
+                  valid=(set(obj)==set(schema['required']) and all(isinstance(v,str) for v in obj.values()) and bool(obj['quote']) and obj['quote'] in evidence and (not obj['company'] or obj['company'] in evidence) and obj['status']==expected)
+                  print('MODEL_RESULT '+json.dumps({'case':label,'passed':valid,'expected':expected,'output':obj,'seconds':round(time.monotonic()-t,1)}),flush=True)
+              except Exception as e: print('MODEL_RESULT '+json.dumps({'case':label,'passed':False,'error':str(e)}),flush=True)
+          PY
+      - name: Stop model
+        if: always()
+        run: docker rm -f benchmark-ollama || true
