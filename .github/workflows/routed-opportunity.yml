@@ -1,0 +1,51 @@
+name: BT38 public company validation and content fallback
+on:
+  push:
+    branches: [test/integrated-live-20261218]
+    paths: ['.github/workflows/routed-opportunity.yml', 'pilot/routed_opportunity.py']
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start independent SearXNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/searxng-config" "$RUNNER_TEMP/searxng-data"
+          python3 - <<'PY'
+          import os, secrets
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "searxng-config/settings.yml"
+          p.write_text("use_default_settings: true\nsearch:\n  formats:\n    - html\n    - json\n    - csv\n    - rss\nserver:\n  secret_key: '" + secrets.token_urlsafe(32) + "'\n  limiter: false\n")
+          PY
+          docker pull docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker image inspect --format '{{index .RepoDigests 0}}' docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker run -d --name benchmark-searxng -p 127.0.0.1:8080:8080 -v "$RUNNER_TEMP/searxng-config:/etc/searxng" -v "$RUNNER_TEMP/searxng-data:/var/cache/searxng" docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          for i in $(seq 1 40); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:8080/healthz >/dev/null; then
+              echo "SearXNG health endpoint ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 30 benchmark-searxng
+          exit 1
+      - name: Install public source verification and media tools
+        run: |
+          python3 -m pip install --quiet requests trafilatura tldextract dnspython beautifulsoup4 pillow reportlab
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Run channel routing and actual fallback creation
+        run: python3 -u pilot/routed_opportunity.py
+      - name: Save actual decision packet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: routed-opportunity-and-giveaway
+          path: routed-pilot/
+          retention-days: 3
+      - name: Clean up isolated container
+        if: always()
+        run: docker rm -f benchmark-searxng || true
