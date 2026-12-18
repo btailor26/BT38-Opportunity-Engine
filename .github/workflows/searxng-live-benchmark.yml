@@ -1,0 +1,91 @@
+name: One-off SearXNG independent connector benchmark
+on:
+  push:
+    branches: [test/searxng-live-20261218]
+    paths: ['.github/workflows/searxng-live-benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Start independent SearXNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/searxng-config" "$RUNNER_TEMP/searxng-data"
+          python3 - <<'PY'
+          import os, secrets
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "searxng-config/settings.yml"
+          p.write_text("use_default_settings: true\nsearch:\n  formats:\n    - html\n    - json\nserver:\n  secret_key: '" + secrets.token_urlsafe(32) + "'\n  limiter: false\n")
+          PY
+          docker pull docker.io/searxng/searxng:latest
+          docker image inspect --format '{{index .RepoDigests 0}}' docker.io/searxng/searxng:latest
+          docker run -d --name benchmark-searxng -p 127.0.0.1:8080:8080 -v "$RUNNER_TEMP/searxng-config:/etc/searxng" -v "$RUNNER_TEMP/searxng-data:/var/cache/searxng" docker.io/searxng/searxng:latest
+          for i in $(seq 1 40); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:8080/healthz >/dev/null; then
+              echo "SearXNG health endpoint ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 30 benchmark-searxng
+          exit 1
+      - name: Run actual upstream searches (generic public topics only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, time, re, urllib.parse, urllib.request, urllib.error
+          cases = [
+              ("Web", "ecommerce inventory sync", "", ""),
+              ("YouTube index", "site:youtube.com inventory management ecommerce", "youtube.com", r"/watch|/shorts/"),
+              ("YouTube direct engine", "inventory management ecommerce", "youtube.com", r"/watch|/shorts/"),
+              ("Reddit", "site:reddit.com inventory sync Shopify", "reddit.com", r"/comments/"),
+              ("LinkedIn", "site:linkedin.com/posts ecommerce inventory sync", "linkedin.com", r"/posts/|/feed/update/"),
+              ("Instagram", "site:instagram.com inventory management ecommerce", "instagram.com", r"/(?:p|reels?)/"),
+              ("TikTok", "site:tiktok.com warehouse order packing", "tiktok.com", r"/video/"),
+              ("Facebook", "site:facebook.com inventory management ecommerce", "facebook.com", r"/posts/|/reel/|/videos/"),
+              ("X", "site:x.com Shopify inventory sync", "x.com", r"/status/"),
+              ("Threads", "site:threads.com ecommerce inventory", "threads.com", r"/post/"),
+              ("Bluesky", "site:bsky.app inventory ecommerce", "bsky.app", r"/profile/.+/post/"),
+              ("Shopify Community", "site:community.shopify.com inventory sync", "community.shopify.com", r"/t/"),
+          ]
+          for lane, query, domain, pattern in cases:
+              params = {"q": query, "format": "json", "language": "en"}
+              if lane == "YouTube direct engine":
+                  params["engines"] = "youtube"
+                  params["categories"] = "videos"
+              endpoint = "http://127.0.0.1:8080/search?" + urllib.parse.urlencode(params)
+              started = time.monotonic()
+              try:
+                  with urllib.request.urlopen(endpoint, timeout=30) as response:
+                      data = json.load(response)
+                  hits = data["results"]
+                  matched = []
+                  flags = []
+                  for h in hits:
+                      u = urllib.parse.urlsplit(h.get("url", ""))
+                      if u.scheme not in ("https", "http"):
+                          continue
+                      host = u.hostname or ""
+                      if not domain or ((host == domain or host.endswith("." + domain)) and re.search(pattern, u.path)):
+                          # Generic public links only, strip tracking parameters and fragments.
+                          q = ""
+                          if host.endswith("youtube.com") and u.path == "/watch":
+                              q = urllib.parse.urlencode({"v": urllib.parse.parse_qs(u.query).get("v", [""])[0]})
+                          public = urllib.parse.urlunsplit((u.scheme, host, u.path, q, ""))
+                          if public not in matched:
+                              matched.append(public)
+                          if h.get("publishedDate"):
+                              flags.append(True)
+                  engines = sorted({str(e) for h in hits for e in (h.get("engines") or [h.get("engine")]) if e})
+                  print("CONNECTOR_RESULT " + json.dumps({"lane": lane, "total": len(hits), "direct_links": len(matched), "index_date_hints": len(flags), "engines": engines, "upstream_errors": data.get("unresponsive_engines", []), "samples": matched[:2], "seconds": round(time.monotonic()-started, 1)}, ensure_ascii=True), flush=True)
+              except Exception as e:
+                  print("CONNECTOR_RESULT " + json.dumps({"lane": lane, "error": str(e), "seconds": round(time.monotonic()-started, 1)}), flush=True)
+              time.sleep(3)
+          PY
+      - name: Stop test container
+        if: always()
+        run: docker rm -f benchmark-searxng || true
