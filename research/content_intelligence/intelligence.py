@@ -18,6 +18,10 @@ import generate_searches
 
 ROOT = Path(__file__).resolve().parents[2]
 LIB = Path(__file__).resolve().parent
+# Use the existing opportunity engine memory, not a separate prospect list.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from engine.intake import Memory, review_index_hits
 MODEL_SCHEMA = {
     "type": "object",
     "properties": {
@@ -318,7 +322,23 @@ def report(db, run_id, lane, attempted_now, expected, legacy_count):
         per_route[route]["statuses"] = dict(counters[route])
     ranked = sorted((v for v in unique.values() if v["best"]["relevant"]),
                     key=lambda v: (-v["best"]["ranking_score"], v["best"]["url"]))
+    # Audit all ranked hits against the same memory before deciding what to show.
+    # No new source queries; no state writes; raw hits never qualify as opportunities.
+    policy = json.loads((ROOT / "config/policy.json").read_text(encoding="utf-8"))
+    memory = Memory.from_root(ROOT)
+    # Earlier successful indexed discoveries are source-memory, not verified
+    # companies or leads. Revisit only as changed evidence, never as new.
+    for (raw,) in db.execute("SELECT record FROM checkpoints WHERE run_id<>?", (run_id,)):
+        previous = json.loads(raw)
+        for hit in previous.get("findings", []):
+            if hit.get("relevant") and hit.get("url"):
+                memory.add({"url": hit["url"], "status": "PREVIOUSLY_INDEXED"})
+    reviewed = review_index_hits([v["best"] for v in ranked], memory, policy)
+    visible = [(v, decision) for v, decision in zip(ranked, reviewed)
+               if decision["decision"] not in ("DUPLICATE", "EXCLUDED", "REJECTED")]
     return {"run_id": run_id, "lane": lane, "attempted_this_invocation": attempted_now,
+            "engine_intake": [decision for _, decision in visible[:10]],
+            "engine_intake_decisions": dict(Counter(x["decision"] for x in reviewed)),
             "distinct_queries_checkpointed_in_run": len(records), "corpus_size": expected,
             "legacy_successful_ids_skipped": legacy_count, "status_counts": dict(Counter(r["status"] for r in records)),
             "routes": per_route, "unique_index_urls": len(unique), "relevant_unique_urls": len(ranked),
@@ -326,7 +346,8 @@ def report(db, run_id, lane, attempted_now, expected, legacy_count):
             "direct_paid_api_calls": 0, "upstream_provider_cost": "not measured", "source_verification": "NOT_PERFORMED",
             "ai_analyses": dict(Counter(hit["ai"]["status"] for r in records for hit in r["findings"] if "ai" in hit)),
             "checkpoints": [{k: r[k] for k in ("query_id", "platform", "executed_expression", "attempted_at", "cutoff", "status", "result_count", "matched_count", "relevant_count")} | {"upstream_errors": r["upstream_errors"], "retry_reason": r.get("retry_reason")} for r in records],
-            "top_research_candidates": [{**v["best"], "matched_query_ids": sorted(v["query_ids"])} for v in ranked[:10]],
+            "top_research_candidates": [{**v["best"], "matched_query_ids": sorted(v["query_ids"]),
+                                         "engine_intake": decision} for v, decision in visible[:10]],
             "note": "Indexed results only. Original dates, company identity, spending, creator metrics and lead gates require independent verification. No outreach or publishing."}
 
 
