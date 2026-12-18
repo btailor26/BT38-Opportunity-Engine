@@ -1,0 +1,56 @@
+name: BT38 integrated live opportunity decisions
+on:
+  push:
+    branches: [test/integrated-live-20261218]
+    paths: ['.github/workflows/live-opportunity-decisions.yml']
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start independent SearXNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/searxng-config" "$RUNNER_TEMP/searxng-data"
+          python3 - <<'PY'
+          import os, secrets
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "searxng-config/settings.yml"
+          p.write_text("use_default_settings: true\nsearch:\n  formats:\n    - html\n    - json\n    - csv\n    - rss\nserver:\n  secret_key: '" + secrets.token_urlsafe(32) + "'\n  limiter: false\n")
+          PY
+          docker pull docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker image inspect --format '{{index .RepoDigests 0}}' docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker run -d --name benchmark-searxng -p 127.0.0.1:8080:8080 -v "$RUNNER_TEMP/searxng-config:/etc/searxng" -v "$RUNNER_TEMP/searxng-data:/var/cache/searxng" docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          for i in $(seq 1 40); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:8080/healthz >/dev/null; then
+              echo "SearXNG health endpoint ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 30 benchmark-searxng
+          exit 1
+      - name: Install extraction and start local reasoning
+        run: |
+          python3 -m pip install --quiet requests trafilatura
+          docker run -d --name bt38-local-model -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          docker exec bt38-local-model ollama pull qwen2.5:1.5b
+      - name: Live discovery to evidence to decision queue
+        run: python3 -u pilot/live_decision.py
+      - name: Save public decision report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bt38-live-decisions
+          path: live-decision/
+          retention-days: 3
+      - name: Clean up
+        if: always()
+        run: docker rm -f benchmark-searxng bt38-local-model || true
