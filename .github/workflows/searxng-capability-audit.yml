@@ -1,0 +1,107 @@
+name: One-off SearXNG standalone capability audit
+on:
+  push:
+    branches: [test/searxng-live-20261218]
+    paths: ['.github/workflows/searxng-capability-audit.yml']
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Start independent SearXNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/searxng-config" "$RUNNER_TEMP/searxng-data"
+          python3 - <<'PY'
+          import os, secrets
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "searxng-config/settings.yml"
+          p.write_text("use_default_settings: true\nsearch:\n  formats:\n    - html\n    - json\n    - csv\n    - rss\nserver:\n  secret_key: '" + secrets.token_urlsafe(32) + "'\n  limiter: false\n")
+          PY
+          docker pull docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker image inspect --format '{{index .RepoDigests 0}}' docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          docker run -d --name benchmark-searxng -p 127.0.0.1:8080:8080 -v "$RUNNER_TEMP/searxng-config:/etc/searxng" -v "$RUNNER_TEMP/searxng-data:/var/cache/searxng" docker.io/searxng/searxng@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+          for i in $(seq 1 40); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:8080/healthz >/dev/null; then
+              echo "SearXNG health endpoint ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker logs --tail 30 benchmark-searxng
+          exit 1
+      - name: Audit live capabilities and structured output
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, time, urllib.parse, urllib.request, urllib.error, csv, io, xml.etree.ElementTree as ET
+          root = "http://127.0.0.1:8080"
+          def fetch(path, params=None, post=False):
+              enc = urllib.parse.urlencode(params or {})
+              req = urllib.request.Request(root+path+("?" + enc if enc and not post else ""), data=enc.encode() if post else None)
+              with urllib.request.urlopen(req, timeout=40) as res:
+                  return res.status, res.headers.get("Content-Type", ""), res.read()
+          def emit(tag, obj):
+              print(tag, json.dumps(obj, ensure_ascii=True, default=str), flush=True)
+          try:
+              _, _, raw = fetch("/config")
+              c = json.loads(raw)
+              engines = c.get("engines", [])
+              cats = c.get("categories", [])
+              emit("SXNG_CONFIG", {"version":c.get("version"),"engines":len(engines),"enabled":sum(bool(e.get("enabled")) for e in engines),"categories":cats,"time_range_capable":sum(bool(e.get("time_range_support")) for e in engines),"paging_capable":sum(bool(e.get("paging")) for e in engines),"engines_by_category":{s:sum(s in e.get("categories",[]) for e in engines) for s in cats},"plugins":c.get("plugins"),"selected_engines":[{k:e.get(k) for k in ("name","shortcut","enabled","categories","paging","time_range_support")} for e in engines if any(s in str(e.get("name","")).lower() for s in ("youtube","google cse","duckduckgo","reddit","bluesky","lemmy","mastodon","bing","brave","google news"))]})
+          except Exception as e:
+              emit("SXNG_CONFIG_ERROR",str(e))
+          cases=[
+              ("general", "ecommerce inventory management", "general", ""),
+              ("images", "warehouse inventory barcode", "images", ""),
+              ("youtube_only", "!yt warehouse order packing", "", ""),
+              ("videos", "warehouse order packing", "videos", ""),
+              ("news", "ecommerce logistics", "news", "week"),
+              ("map", "London wholesale market", "map", ""),
+              ("music", "instrumental jazz", "music", ""),
+              ("it", "inventory warehouse automation open source", "it", ""),
+              ("science", "warehouse inventory forecasting", "science", ""),
+              ("files", "GS1 barcode standards PDF", "files", ""),
+              ("social", "inventory management", "social media", ""),
+              ("page2", "ecommerce inventory management", "general", ""),
+          ]
+          fields=("url","title","content","publishedDate","pubdate","thumbnail","img_src","author","length","duration","views","view_count","likes","like_count","comments","comment_count","score","engines","positions","iframe_src","price","latitude","longitude","address","doi")
+          first_urls=set()
+          for lane,q,cat,tr in cases:
+              p={"q":q,"format":"json","language":"en"}
+              if cat: p["categories"]=cat
+              if tr: p["time_range"]=tr
+              if lane=="page2": p["pageno"]=2
+              t=time.monotonic()
+              try:
+                  status,ct,raw=fetch("/search",p)
+                  d=json.loads(raw); rr=d.get("results",[])
+                  urls={r.get("url") for r in rr if r.get("url")}
+                  if lane=="general": first_urls=urls
+                  entry={"lane":lane,"http":status,"results":len(rr),"unique_urls":len(urls),"elapsed_seconds":round(time.monotonic()-t,2),"engines":sorted({s for r in rr for s in r.get("engines",[]) if isinstance(s,str)}),"unresponsive_engines":d.get("unresponsive_engines"),"field_counts":{k:sum(r.get(k) not in (None,"",[],{}) for r in rr) for k in fields},"result_keys":sorted({k for r in rr for k in r.keys()})}
+                  if lane=="page2": entry["new_urls"]=len(urls-first_urls); entry["overlap"]=len(urls&first_urls)
+                  if lane in ("general","youtube_only","videos","news","map","science","it","social"):
+                      entry["sample"]=[{k:r.get(k) for k in ("title","url","engine","publishedDate","pubdate","length","duration","author") if r.get(k) not in (None,"",[],{})} for r in rr[:2]]
+                  emit("SXNG_SEARCH",entry)
+              except Exception as e: emit("SXNG_SEARCH_ERROR",{"lane":lane,"error":str(e)})
+              time.sleep(3)
+          for fmt in ("csv","rss","html","json"):
+              try:
+                  st,ct,raw=fetch("/search",{"q":"SearXNG documentation","format":fmt,"language":"en","categories":"general"},post=(fmt=="json"))
+                  count=None
+                  if fmt=="csv":
+                      rows=list(csv.reader(io.StringIO(raw.decode("utf-8-sig"))));count=max(0,len(rows)-1)
+                  elif fmt=="rss":
+                      count=len(ET.fromstring(raw).findall(".//item"))
+                  elif fmt=="json":
+                      count=len(json.loads(raw).get("results",[]))
+                  emit("SXNG_FORMAT",{"format":fmt,"method":"POST" if fmt=="json" else "GET","http":st,"content_type":ct,"bytes":len(raw),"rows_or_items":count})
+              except Exception as e: emit("SXNG_FORMAT_ERROR",{"format":fmt,"error":str(e)})
+              time.sleep(2)
+          PY
+      - name: Remove isolated test container
+        if: always()
+        run: docker rm -f benchmark-searxng || true
