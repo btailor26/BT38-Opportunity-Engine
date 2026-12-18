@@ -1,6 +1,6 @@
 # BT38 content intelligence — 100,000-search library
 
-This is an additive discovery library for Cofi. It does not replace the Opportunity Engine's commercial prospect pipeline or its existing intelligence rules. It is not a live connector, scraper, scheduler or publishing engine.
+This is an additive discovery library for Cofi. It does not replace the Opportunity Engine's commercial prospect pipeline or its existing intelligence rules. The library itself is not a live connector, scraper, scheduler or publishing engine. An optional additive local search runner is described in [Local intelligence pilot](INTELLIGENCE.md); it does not change the existing qualification or publication rules.
 
 ## Materialise the search library
 
