@@ -2,7 +2,7 @@ name: BT38 integrated live opportunity decisions
 on:
   push:
     branches: [test/integrated-live-20261218]
-    paths: ['.github/workflows/live-opportunity-decisions.yml']
+    paths: ['.github/workflows/live-opportunity-decisions.yml', 'pilot/live_decision.py']
 permissions:
   contents: read
 jobs:
@@ -36,7 +36,7 @@ jobs:
       - name: Install extraction and start local reasoning
         run: |
           python3 -m pip install --quiet requests trafilatura
-          docker run -d --name bt38-local-model -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          docker run -d --name bt38-local-model -p 127.0.0.1:11434:11434 ollama/ollama@sha256:f9a92abdf334d4b28a0f4549ba42b155382ed8cfb154e9a88411daa61fad8c60
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
             sleep 2
