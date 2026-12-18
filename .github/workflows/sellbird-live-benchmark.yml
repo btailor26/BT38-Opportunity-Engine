@@ -1,0 +1,70 @@
+name: One-off Sellbird independent commercial discovery benchmark
+on:
+  push:
+    branches: [test/sellbird-live-20261218]
+    paths: ['.github/workflows/sellbird-live-benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Install pinned upstream Sellbird without account or API keys
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git clone --filter=blob:none https://github.com/ethanplusai/sellbird.git sellbird-test
+          cd sellbird-test
+          git checkout --detach b9787e43dd06f75fb000b42aab8cd611fd93abb4
+          git rev-parse HEAD
+          python3 -m venv "$RUNNER_TEMP/sellbird-venv"
+          "$RUNNER_TEMP/sellbird-venv/bin/python" -m pip install --disable-pip-version-check -e .
+      - name: Test actual free company discovery and website signal collector
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sellbird-test"
+          "$RUNNER_TEMP/sellbird-venv/bin/python" - <<'PY'
+          import asyncio, json, time, httpx
+          from sellbird.collectors.discover import OpenStreetMap, DiscoveryQuery, TinyFish, Serper
+          from sellbird.collectors.profile import ProfileCollector
+          async def test():
+              provider = OpenStreetMap()
+              print("SELLBIRD_PROVIDER " + json.dumps({"provider": provider.key, "requires_api_key": bool(provider.env_keys), "tinyfish_requires_key": bool(TinyFish.env_keys), "serper_requires_key": bool(Serper.env_keys)}), flush=True)
+              cases = [("English wholesale", "wholesaler"), ("Warehouse", "warehouse"), ("Online retailer", "ecommerce retailer"), ("Mapped wholesale", "mayorista"), ("Mapped clothing retailer", "tienda de ropa")]
+              discovered = {}
+              async with httpx.AsyncClient() as client:
+                  for label, term in cases:
+                      start = time.monotonic()
+                      tags = provider._tags(term)
+                      try:
+                          # Generic city-centre test: no user location, only 5km and at most 12 records.
+                          records = await provider.fetch(client, {}, DiscoveryQuery(term=term, location="London, UK", coordinate="51.5074,-0.1278,5", limit=12))
+                          unique = {x.identity(): x for x in records if x.identity()}
+                          domains = {x.domain for x in unique.values() if x.domain}
+                          for x in unique.values():
+                              if x.domain:
+                                  discovered[x.domain] = x.name
+                          # Public business websites/source links only, no contact information or addresses.
+                          samples = [{"company": x.name, "website": x.website, "source": x.source_url} for x in list(unique.values())[:4]]
+                          print("SELLBIRD_DISCOVERY " + json.dumps({"case": label, "term": term, "tags": tags, "records": len(records), "unique": len(unique), "with_website": len(domains), "samples": samples, "seconds": round(time.monotonic()-start,1)}, ensure_ascii=True), flush=True)
+                      except Exception as e:
+                          print("SELLBIRD_DISCOVERY " + json.dumps({"case": label, "term": term, "tags": tags, "error": str(e)[:300], "seconds": round(time.monotonic()-start,1)}, ensure_ascii=True), flush=True)
+                      if tags:
+                          await asyncio.sleep(3)
+              # Profile up to two discovered domains, and two fixed public retail companies as controls.
+              targets = list(discovered)[:2] + ["theworks.co.uk", "asos.com"]
+              signals = {"TECH_STACK", "NO_SCHEMA_MARKUP", "RUNNING_GOOGLE_ADS", "RUNNING_META_ADS", "HIRING_ROLE", "OPEN_ROLES"}
+              async with ProfileCollector(None, confirmed=signals, role_keywords=["inventory manager","ecommerce operations","warehouse manager"]) as p:
+                  for idx, domain in enumerate(dict.fromkeys(targets)):
+                      t = time.monotonic()
+                      try:
+                          obs = await p.profile_company(str(idx), domain)
+                          print("SELLBIRD_PROFILE " + json.dumps({"domain": domain, "from_discovery": domain in discovered, "observations": [{"code": x["signal_code"], "number": x["value_num"], "text": x["value_text"], "source": x["evidence_url"]} for x in obs], "seconds": round(time.monotonic()-t,1)}, ensure_ascii=True), flush=True)
+                      except Exception as e:
+                          print("SELLBIRD_PROFILE " + json.dumps({"domain": domain, "error": str(e)[:300]}, ensure_ascii=True), flush=True)
+                      await asyncio.sleep(1)
+          asyncio.run(test())
+          PY
