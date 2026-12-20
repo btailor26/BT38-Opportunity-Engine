@@ -37,3 +37,7 @@
 [submodule "integrations/espocrm"]
 	path = integrations/espocrm
 	url = https://github.com/espocrm/espocrm.git
+
+[submodule "integrations/subreach"]
+	path = integrations/subreach
+	url = https://github.com/niihhhall/subreach.git
