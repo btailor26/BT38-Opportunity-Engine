@@ -1,0 +1,40 @@
+name: BT38 Reddit intake smoke test
+on:
+  push:
+    branches: [test/integrated-live-20261218]
+    paths:
+      - engine/import_subreach.py
+      - tests/test_import_subreach.py
+      - .github/workflows/reddit-intake-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-intake:
+    if: github.ref == 'refs/heads/test/integrated-live-20261218'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Verify pending review and duplicate protection
+        run: python3 -m unittest discover -s tests -p 'test_import_subreach.py' -v
+      - name: Smoke test local intake and repeat import
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          cat > "$tmp/subreach.csv" <<'CSV'
+          post_id,subreddit,author,priority,fit,intent,verdict,url,title,draft
+          abc123,shopify,fixture,40,60,60,approved,https://www.reddit.com/r/shopify/comments/abc123/example/,Fixture title,Fixture reply for human approval.
+          CSV
+          python3 engine/import_subreach.py "$tmp/subreach.csv" "$tmp/queue.json"
+          python3 engine/import_subreach.py "$tmp/subreach.csv" "$tmp/queue-next.json" --existing "$tmp/queue.json"
+          cmp "$tmp/queue.json" "$tmp/queue-next.json"
+          if python3 engine/import_subreach.py "$tmp/subreach.csv" "$tmp/queue.json"; then
+            echo "Existing review queue was not protected" >&2
+            exit 1
+          fi
+          python3 -c 'import json,sys; items=json.load(open(sys.argv[1]))["items"]; assert len(items)==1 and items[0]["status"]=="pending_review" and items[0]["delivery_status"]=="not_sent"; print("One pending draft; no post, account or external write.")' "$tmp/queue.json"
