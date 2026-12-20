@@ -5,6 +5,8 @@ on:
     paths:
       - engine/import_subreach.py
       - tests/test_import_subreach.py
+      - engine/reddit_connection_check.py
+      - tests/test_reddit_connection_check.py
       - .github/workflows/reddit-intake-smoke.yml
   workflow_dispatch:
 permissions:
@@ -21,6 +23,8 @@ jobs:
           submodules: false
       - name: Verify pending review and duplicate protection
         run: python3 -m unittest discover -s tests -p 'test_import_subreach.py' -v
+      - name: Test the permission gate and connection check offline
+        run: python3 -m unittest discover -s tests -p 'test_reddit_connection_check.py' -v
       - name: Smoke test local intake and repeat import
         shell: bash
         run: |
